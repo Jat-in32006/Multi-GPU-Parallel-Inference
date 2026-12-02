@@ -1,30 +1,50 @@
-# Project 4: Multi-GPU Tensor and Pipeline Parallel Inference
+# Multi-GPU-Parallel-Inference
 
-Part of the AI Inference Optimization Track. Source of truth for requirements:
-*AI Inference Optimization Track - Getting Started Guide (Projects 1-12)*, Project 4 (pp. 10-11).
+Tensor and pipeline parallel inference for transformer models across multiple GPUs, built from scratch in PyTorch
+with NCCL, with correctness tests against single-GPU, scaling benchmarks, communication profiling, and comparison
+with DeepSpeed-Inference and vLLM. (AI Inference Optimization Track, Project 4; source of truth: the Getting Started
+Guide, pp. 10-11.)
 
-## Status
-- [ ] Shared repo created, team added
-- [ ] GPU access (waiting on client)
-- [ ] Week 1: topology check, single-GPU baseline
+## Status (honest)
+- Implemented and verified on CPU (gloo backend): TP layers, TP block/model, PP with micro-batching, TP x PP, KV-cache generation, all matching a plain single-GPU reference; a Llama/Qwen2-family model (GQA, RoPE, SwiGLU) loaded from real safetensors checkpoints and matching Hugging Face's logits and greedy tokens; scatter/gather pipeline optimisation; benchmark, sweep, microbenchmark, analysis and report tooling run end-to-end.
+- Written but NOT run on GPUs (none available yet): the NCCL path, GPU tests (`tests/test_gpu_nccl.py`), DeepSpeed/vLLM comparison scripts, Nsight launcher.
+- No performance numbers exist yet. Nothing here claims results.
+- Open decisions (GPUs, model, scope, tolerance): `docs/decisions.md`. Per-week status: `docs/week-by-week.md`.
+
+## Quick start (CPU, no GPU needed)
+```bash
+pip install -r requirements.txt
+pytest tests -q               # several minutes: spawns 1-4 gloo processes per case
+python scripts/demo.py        # TP=2 x PP=2 demo on 4 processes
+```
+## No GPU machine yet?
+`notebooks/gpu_run_2gpu.ipynb` (Kaggle "GPU T4 x2" or any 2-GPU box) and `docs/get_gpus.md`.
+
+## Dashboard (React + FastAPI)
+`docs/dashboard.md`: load `raw.jsonl`/`comm.jsonl` (or the bundled real CPU sample), see scaling/communication/bubble/memory, and the PDF definition-of-done checklist computed from the data. `launchers/serve.sh` starts the backend; `cd frontend && npm install && npm run build`.
+
+## Hands-free
+`launchers/autopilot.sh` on a GPU machine does everything that can be automated (hardware check, what-fits decisions, correctness gate, benchmarks, analysis, live dashboard). Preview it for a machine you do not have: `launchers/autopilot.sh --assume 4x24:mixed --dry-run`. Details and limits: `docs/autopilot.md`.
+
+## Status documents
+`docs/traceability.md` (every PDF requirement → code → test → status; a test keeps it honest), `docs/client_review.md` (what to confirm with the client), `docs/decisions.md` (open decisions and our provisional assumptions), `docs/week-by-week.md`.
+Before renting GPUs: `python bench/plan.py --help` (or the dashboard's "Will it fit?" card) shows which model sizes fit which GPUs at which TP × PP.
+
+## Day one with GPUs
+`docs/gpu_day.md`: `launchers/setup_gpu_machine.sh` → dashboard Readiness tab → GPU tests → programme → report.
+
+## On the GPU machine
+`python bench/run_all.py --gpus N ...` runs the whole experiment programme; details in `docs/runbook.md`.
+
+## Layout
+`common/` process groups, collectives (instrumented), env record | `models/` reference GPT, Llama-family stage, HF loader, presets |
+`tp/` column/row-parallel layers, TP block | `pp/` partition, pipeline runner | `bench/` benchmark, sweep, analysis, library comparisons |
+`server/` FastAPI backend | `frontend/` React dashboard | `launchers/` | `tests/` | `docs/` (architecture, decisions, week-by-week, runbook, report template) | `results/`
 
 ## Team
 | Name | GitHub | Role |
 |---|---|---|
 |  |  |  |
 
-## Layout (PDF section 7)
-`tp/` tensor-parallel layers | `pp/` pipeline stages | `models/` | `launchers/` | `bench/` | `results/` | `tests/` | `docs/` | `scripts/`
-
-## Docs
-- `docs/requirements.md` - what the PDF requires, labelled ESR / REC / UNS
-- `docs/open-questions.md` - questions for client/mentor and their answers
-- `docs/environment.md` - GPU, driver, CUDA, NCCL, library versions (record with every result)
-
-## Working rules
-- The PDF is the primary authority; do not add features silently.
-- Verify numerical equivalence with single-GPU before benchmarking.
-- Report real numbers; same model, hardware and workload for every system compared.
-- No model weights, tokens or credentials in Git.
-
-Record environment: `python scripts/record_env.py > results/env_<date>.json`
+## Rules
+PDF is the primary authority. Verify equivalence before benchmarking. Report real numbers; same model/hardware/workload for every system compared. No weights, tokens or credentials in Git.

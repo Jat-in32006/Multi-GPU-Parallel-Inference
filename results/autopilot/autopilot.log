@@ -1,0 +1,135 @@
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m pytest -q -x -p no:cacheprovider E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\tests\test_tp_layers.py
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:247: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...                                                                      [100%]
+3 passed in 25.05s
+
+$ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_all.py --gpus 2 --arch llama --dtype fp32 --batch 4 --seq 8 --new-tokens 4 --micro 1 2 --batch-sweep 2 --seq-sweep 16 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling --preset llama-tiny --backend gloo --skip env tests libs
+{"latency_s_mean": 0.01135811999993166, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2817.367662975258, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 0.02966251999987435, "ttft_s": 0.01119810000045618, "tpot_s": 0.006154806666472723, "tokens_per_s": 539.4012376584247, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 0.012900880000233882, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1240.2254729685055, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 0.018135580000125627, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3528.97453511587, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+W1202 22:04:07.325000 26084 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+{"latency_s_mean": 0.009238420000110636, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3463.7957572416904, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+W1202 22:04:19.852000 29452 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.00593057999976736, "ttft_s": null, "tpot_s": null, "tokens_per_s": 5395.762303392799, "comm_fraction_mean": 0.2534369068397069, "bubble_measured_idle_frac": 0.3386779743976268}
+W1202 22:04:30.534000 23032 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.006349620000037248, "ttft_s": null, "tpot_s": null, "tokens_per_s": 5039.671665361436, "comm_fraction_mean": 0.21598174661183359, "bubble_measured_idle_frac": 0.3329011479458903}
+W1202 22:04:39.985000 13300 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.014932740000040213, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2142.942286540436, "comm_fraction_mean": 0.5997391480242452, "bubble_measured_idle_frac": null}
+4 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=1 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 1 --micro-batches 1 --batch 4 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 1 --batch 4 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 4 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 1 --batch 4 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:04:51.546000 5572 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+{"latency_s_mean": 0.03422633999998652, "ttft_s": 0.011451899999883608, "tpot_s": 0.0075914800000343036, "tokens_per_s": 467.4762186084256, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+W1202 22:05:04.537000 30620 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.030024499999854015, "ttft_s": 0.009981199999856472, "tpot_s": 0.006681099999999181, "tokens_per_s": 532.8981331938182, "comm_fraction_mean": 0.5264401025431533, "bubble_measured_idle_frac": 0.32435504572220775}
+W1202 22:05:18.288000 28076 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.03954373999968084, "ttft_s": 0.012358099999801198, "tpot_s": 0.00906187999995988, "tokens_per_s": 404.6152437814212, "comm_fraction_mean": 0.35111910021081183, "bubble_measured_idle_frac": 0.3286522461425845}
+W1202 22:05:32.148000 28092 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.06366441999980452, "ttft_s": 0.016122750000249653, "tpot_s": 0.015847223333184956, "tokens_per_s": 251.31776901523847, "comm_fraction_mean": 0.585046740517007, "bubble_measured_idle_frac": null}
+4 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=1 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 1 --micro-batches 1 --batch 4 --seq 8 --new-tokens 4 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 1 --batch 4 --seq 8 --new-tokens 4 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 4 --seq 8 --new-tokens 4 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 1 --batch 4 --seq 8 --new-tokens 4 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:05:45.433000 29864 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.006428520000008575, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2488.9088001559703, "comm_fraction_mean": 0.20688601888802388, "bubble_measured_idle_frac": 0.32668712817962237}
+1 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 2 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:05:55.743000 12140 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.006473959999857471, "ttft_s": null, "tpot_s": null, "tokens_per_s": 9885.757712653309, "comm_fraction_mean": 0.16771727749761056, "bubble_measured_idle_frac": 0.2976492949179979}
+1 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 4 --seq 16 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:06:05.167000 25140 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.02218091999984608, "ttft_s": null, "tpot_s": null, "tokens_per_s": 721.3406837999067, "comm_fraction_mean": 0.5883008866077339, "bubble_measured_idle_frac": null}
+1 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 2 --batch 2 --seq 8 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:06:14.989000 30788 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"latency_s_mean": 0.026854199999979754, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2383.2398656466494, "comm_fraction_mean": 0.5931918273986244, "bubble_measured_idle_frac": null}
+1 runs
+C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\bench\run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 2 --batch 4 --seq 16 --new-tokens 0 --dtype fp32 --iters 5 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --arch llama --backend gloo
+W1202 22:06:26.131000 25524 torch\distributed\elastic\multiprocessing\redirects.py:28] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:__main__:
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+{"allreduce_busbw_GBps": [0.003, 0.016, 0.026, 0.173, 0.069, 0.229], "p2p_GBps": {"1->0": 0.62, "0->1": 0.31}}
+| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |
+|---|---|---|---|---|---|---|---|---|---|
+| llama-tiny b2 s8 prefill fp32 | single-GPU HF | 1 | 1240.2 | 1.00 | 0.0129 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b2 s8 prefill fp32 | TP1xPP2 m=2 | 2 | 2488.9 | 1.00 | 0.0064 | 0.21 | 0.33 / 0.33 | 0.00 | n/a |
+| llama-tiny b2 s8 prefill fp32 | TP2xPP1 | 2 | 721.3 | 0.29 | 0.0222 | 0.59 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 prefill fp32 | TP1xPP1 | 1 | 3463.8 | 1.23 | 0.0092 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 prefill fp32 | single-GPU HF | 1 | 2817.4 | 1.00 | 0.0114 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 prefill fp32 | TP1xPP2 m=1 | 2 | 5395.8 | 0.96 | 0.0059 | 0.25 | 0.34 / 0.50 | 0.00 | n/a |
+| llama-tiny b4 s8 prefill fp32 | TP2xPP1 | 2 | 2142.9 | 0.38 | 0.0149 | 0.60 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 4 new tokens fp32 | TP1xPP1 | 1 | 467.5 | 0.87 | 0.0342 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 4 new tokens fp32 | single-GPU HF | 1 | 539.4 | 1.00 | 0.0297 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b4 s8 4 new tokens fp32 | TP1xPP2 m=1 | 2 | 532.9 | 0.49 | 0.0300 | 0.53 | 0.32 / 0.50 | 0.00 | n/a |
+| llama-tiny b4 s8 4 new tokens fp32 | TP2xPP1 | 2 | 251.3 | 0.23 | 0.0637 | 0.59 | n/a | 0.00 | n/a |
+| llama-tiny b4 s16 prefill fp32 | single-GPU HF | 1 | 3529.0 | 1.00 | 0.0181 | 0.00 | n/a | 0.00 | n/a |
+| llama-tiny b4 s16 prefill fp32 | TP1xPP2 m=2 | 2 | 9885.8 | 1.40 | 0.0065 | 0.17 | 0.30 / 0.33 | 0.00 | n/a |
+| llama-tiny b4 s16 prefill fp32 | TP2xPP1 | 2 | 2383.2 | 0.34 | 0.0269 | 0.59 | n/a | 0.00 | n/a |
+plots written to E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
+plots written to E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
+wrote E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\report_draft.md
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/run_bench.py --arch llama --preset llama-tiny --impl hf --batch 4 --seq 8 --new-tokens 0 --dtype fp32 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/run_bench.py --arch llama --preset llama-tiny --impl hf --batch 4 --seq 8 --new-tokens 4 --dtype fp32 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/run_bench.py --arch llama --preset llama-tiny --impl hf --batch 2 --seq 8 --new-tokens 0 --dtype fp32 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/run_bench.py --arch llama --preset llama-tiny --impl hf --batch 4 --seq 16 --new-tokens 0 --dtype fp32 --label scaling --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 1 2 --pp 1 2 --micro 1 2 --batch 4 --seq 8 --new-tokens 0 --scatter both --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 1 2 --pp 1 2 --micro 1 2 --batch 4 --seq 8 --new-tokens 4 --scatter both --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 1 --pp 2 --micro 2 --batch 2 --seq 8 --new-tokens 0 --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 1 --pp 2 --micro 2 --batch 4 --seq 16 --new-tokens 0 --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 2 --pp 1 --micro 2 --batch 2 --seq 8 --new-tokens 0 --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/sweep.py --gpus 2 --arch llama --preset llama-tiny --dtype fp32 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --backend gloo --tp 2 --pp 1 --micro 2 --batch 4 --seq 16 --new-tokens 0 --label scaling
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -m torch.distributed.run --standalone --nproc_per_node=2 bench/comm_microbench.py --label all2 --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\comm.jsonl --backend gloo --max-mb 4 --p2p-mb 4 --iters 5 --warmup 2
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/analyze.py E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/analyze_comm.py E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\comm.jsonl --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
++ C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/make_report.py --raw E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --comm E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\comm.jsonl --plots E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\report_draft.md

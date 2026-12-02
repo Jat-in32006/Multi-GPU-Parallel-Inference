@@ -1,0 +1,5 @@
+# GPU machine only; pin exact versions in docs/environment.md after installing.
+# DeepSpeed and vLLM may want different torch versions -> use two virtualenvs if they conflict (docs/runbook.md).
+accelerate
+deepspeed
+vllm

@@ -1,0 +1,4 @@
+# Dashboard backend (server/): needs everything in requirements.txt too
+fastapi
+uvicorn
+httpx   # tests (fastapi TestClient)

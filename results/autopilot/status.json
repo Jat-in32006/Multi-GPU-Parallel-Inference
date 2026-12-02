@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "state": "done",
+  "mode": "rehearsal",
+  "started": 1796229138.0449579,
+  "updated": 1796229404.5839498,
+  "message": "Finished. Next: write the analysis in the dashboard's Report tab.",
+  "hardware": {
+    "n": 2,
+    "mem_gib": 1.0,
+    "bf16": false,
+    "cuda": false,
+    "names": [
+      "CPU process",
+      "CPU process"
+    ],
+    "libs": {
+      "deepspeed": false,
+      "vllm": false
+    },
+    "ready": true,
+    "blockers": [],
+    "source": "CPU rehearsal (2 gloo processes, tiny model)",
+    "link_classes": []
+  },
+  "decisions": {
+    "ok": true,
+    "errors": [],
+    "notes": [
+      "2 GPU(s) x 1.0 GiB; dtype fp32 (rehearsal).",
+      "scaling tier: llama-tiny (0.20M) is the largest candidate that fits ONE GPU (0.0008 GiB of 1): a single-GPU baseline exists, so scaling efficiency can be computed.",
+      "library comparison skipped: neither DeepSpeed nor vLLM is installed (see requirements-gpu.txt).",
+      "interconnect comparison pairs: none (all GPU pairs use the same link class, or topology unavailable)."
+    ],
+    "gpus": 2,
+    "dtype": "fp32",
+    "gpu_mem_gib": 1.0,
+    "headroom": 0.25,
+    "libs": [],
+    "gpu_sets": "",
+    "scaling": {
+      "preset": "llama-tiny",
+      "params_b": 0.0002,
+      "batch": 4,
+      "seq": 8,
+      "new_tokens": 4,
+      "micro": [
+        1,
+        2
+      ],
+      "batch_sweep": [
+        2
+      ],
+      "seq_sweep": [
+        16
+      ],
+      "one_gpu_gib": 0.0008,
+      "best_split": {
+        "tp": 1,
+        "pp": 2,
+        "gib_per_gpu": 0.0004
+      }
+    },
+    "premise": null,
+    "backend": "gloo"
+  },
+  "stages": [
+    {
+      "id": "readiness",
+      "label": "Check hardware",
+      "state": "done",
+      "started": 1796229138.059632,
+      "ended": 1796229138.0612688,
+      "detail": "2 GPU(s), 1.0 GiB each [CPU rehearsal (2 gloo processes, tiny model)]"
+    },
+    {
+      "id": "decide",
+      "label": "Decide what to run",
+      "state": "done",
+      "started": 1796229138.0612688,
+      "ended": 1796229138.0654807,
+      "detail": "fp32, 2 GPUs; scaling=llama-tiny; premise=-"
+    },
+    {
+      "id": "checkpoint",
+      "label": "Generate model weights",
+      "state": "skipped",
+      "started": null,
+      "ended": 1796229138.0676994,
+      "detail": "not needed: no library comparison planned and no external model"
+    },
+    {
+      "id": "gate",
+      "label": "GPU correctness tests",
+      "state": "done",
+      "started": 1796229138.0683985,
+      "ended": 1796229168.7736585,
+      "detail": "rehearsal gate (CPU tensor-parallel layer tests) passed"
+    },
+    {
+      "id": "tier-scaling",
+      "label": "Scaling programme (model fits one GPU)",
+      "state": "done",
+      "started": 1796229168.7770586,
+      "ended": 1796229404.5729392,
+      "detail": "results in E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling"
+    },
+    {
+      "id": "tier-premise",
+      "label": "Premise programme (model needs several GPUs)",
+      "state": "skipped",
+      "started": null,
+      "ended": 1796229404.5759537,
+      "detail": "no model qualifies for this tier on this hardware (see decisions)"
+    },
+    {
+      "id": "summary",
+      "label": "Write summary",
+      "state": "done",
+      "started": 1796229404.5799522,
+      "ended": 1796229404.5819473,
+      "detail": "AUTOPILOT_SUMMARY.md"
+    }
+  ],
+  "outputs": {
+    "scaling": "E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling"
+  },
+  "commands": [
+    "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest -q -x -p no:cacheprovider E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\tests\\test_tp_layers.py",
+    "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python312\\python.exe E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\bench\\run_all.py --gpus 2 --arch llama --dtype fp32 --batch 4 --seq 8 --new-tokens 4 --micro 1 2 --batch-sweep 2 --seq-sweep 16 --label scaling --out E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling --preset llama-tiny --backend gloo --skip env tests libs"
+  ]
+}

@@ -1,0 +1,10 @@
+# Own implementation + tests + analysis. Practice env: CPU/gloo works for all tests.
+# On the GPU machine install the CUDA build of PyTorch from pytorch.org first (PDF p.3).
+torch
+numpy
+pytest
+matplotlib
+# Llama/Qwen2 support (HF loader, HF baseline, HF-equivalence tests)
+transformers
+safetensors
+huggingface_hub

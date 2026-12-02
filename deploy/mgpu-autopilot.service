@@ -1,0 +1,20 @@
+# UNTESTED systemd unit: runs the autopilot (and the live dashboard on localhost) when the GPU machine boots.
+# Install:  sudo cp deploy/mgpu-autopilot.service /etc/systemd/system/ && edit User= and the two paths, then
+#           sudo systemctl daemon-reload && sudo systemctl enable --now mgpu-autopilot
+# Watch:    journalctl -u mgpu-autopilot -f      (dashboard: ssh -L 8000:127.0.0.1:8000 <machine>, then http://127.0.0.1:8000)
+# --resume makes a reboot continue where it stopped instead of repeating finished stages.
+[Unit]
+Description=Multi-GPU-Parallel-Inference autopilot
+After=network-online.target nvidia-persistenced.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=CHANGE_ME
+WorkingDirectory=/opt/Multi-GPU-Parallel-Inference
+ExecStart=/opt/Multi-GPU-Parallel-Inference/launchers/autopilot.sh --resume
+Restart=no
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
