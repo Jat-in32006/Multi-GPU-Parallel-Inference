@@ -1,0 +1,229 @@
+[{"stream_name":"stderr","time":5.789299335,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.789335897,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.576867066,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.576893673,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.576898923,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.57690344,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.134599903,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.134630088,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.134634766,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.134638503,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.236094253,"data":"Wed Dec  2 18:54:27 2026       \r\n"}
+,{"stream_name":"stdout","time":8.236120726,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.236137243,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":8.236142042,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.236146283,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":8.236150425,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":8.236154365,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":8.236157901,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":8.285813634,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.285834123,"data":"| N/A   55C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.285839853,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.28584503,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.285850176,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.285855309,"data":"| N/A   55C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.285860539,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.285892071,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.285897213,"data":"\r\n"}
+,{"stream_name":"stdout","time":8.285902512,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.285907714,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":8.285912926,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":8.285918261,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":8.285923468,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":8.285928737,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":8.285934083,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.739959202,"data":"\t\u001b[4mGPU0\tGPU1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":8.739988551,"data":"GPU0\t X \tPHB\t0-3\t0\t\tN/A\r\n"}
+,{"stream_name":"stdout","time":8.739993152,"data":"GPU1\tPHB\t X \t0-3\t0\t\tN/A\r\n"}
+,{"stream_name":"stdout","time":8.73999684,"data":"\r\n"}
+,{"stream_name":"stdout","time":8.74000011,"data":"Legend:\r\n"}
+,{"stream_name":"stdout","time":8.740003294,"data":"\r\n"}
+,{"stream_name":"stdout","time":8.740006482,"data":"  X    = Self\r\n"}
+,{"stream_name":"stdout","time":8.740009743,"data":"  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\r\n"}
+,{"stream_name":"stdout","time":8.740013524,"data":"  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\r\n"}
+,{"stream_name":"stdout","time":8.740018513999999,"data":"  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\r\n"}
+,{"stream_name":"stdout","time":8.740026084,"data":"  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\r\n"}
+,{"stream_name":"stdout","time":8.740028457,"data":"  PIX  = Connection traversing at most a single PCIe bridge\r\n"}
+,{"stream_name":"stdout","time":8.740031081,"data":"  NV#  = Connection traversing a bonded set of # NVLinks\r\n"}
+,{"stream_name":"stdout","time":13.943407815,"data":"GPUs: 2 ['Tesla T4', 'Tesla T4'] torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":20.716286876,"data":"copied project from /kaggle/input/datasets/jat24in/mgpu-project/Multi-GPU-Parallel-Inference\n"}
+,{"stream_name":"stdout","time":20.716314905,"data":"project dir: /kaggle/working/Multi-GPU-Parallel-Inference\n"}
+,{"stream_name":"stdout","time":20.71631993,"data":"writable: True\n"}
+,{"stream_name":"stdout","time":27.11364181,"data":"{\r\n"}
+,{"stream_name":"stdout","time":27.11367073,"data":"  \"python\": \"3.13.16\",\r\n"}
+,{"stream_name":"stdout","time":27.113675715,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\r\n"}
+,{"stream_name":"stdout","time":27.11367943,"data":"  \"packages\": {\r\n"}
+,{"stream_name":"stdout","time":27.113682822,"data":"    \"torch\": \"2.11.0+cu130\",\r\n"}
+,{"stream_name":"stdout","time":27.113704215,"data":"    \"deepspeed\": null,\r\n"}
+,{"stream_name":"stdout","time":27.11370708,"data":"    \"vllm\": null,\r\n"}
+,{"stream_name":"stdout","time":27.113709438,"data":"    \"transformers\": \"5.20.2\",\r\n"}
+,{"stream_name":"stdout","time":27.113711709,"data":"    \"numpy\": \"2.1.3\"\r\n"}
+,{"stream_name":"stdout","time":27.113713958,"data":"  },\r\n"}
+,{"stream_name":"stdout","time":27.113716116,"data":"  \"torch_cuda\": \"13.0\",\r\n"}
+,{"stream_name":"stdout","time":27.113718549,"data":"  \"cuda_available\": true,\r\n"}
+,{"stream_name":"stdout","time":27.113720803,"data":"  \"gpu_count\": 2,\r\n"}
+,{"stream_name":"stdout","time":27.113722995,"data":"  \"gpus\": [\r\n"}
+,{"stream_name":"stdout","time":27.113725194,"data":"    \"Tesla T4\",\r\n"}
+,{"stream_name":"stdout","time":27.113727477,"data":"    \"Tesla T4\"\r\n"}
+,{"stream_name":"stdout","time":27.113729639,"data":"  ],\r\n"}
+,{"stream_name":"stdout","time":27.11373175,"data":"  \"nccl\": \"2.28.9\",\r\n"}
+,{"stream_name":"stdout","time":27.11373411,"data":"  \"nvidia_smi_driver\": \"580.178.04\\n580.178.04\",\r\n"}
+,{"stream_name":"stdout","time":5163.963155824,"data":"  \"topology\": \"\\u001b[4mGPU0\\tGPU1\\tCPU Affinity\\tNUMA Affinity\\tGPU NUMA ID\\u001b[0m\\nGPU0\\t X \\tPHB\\t0-3\\t0\\t\\tN/A\\nGPU1\\tPHB\\t X \\t0-3\\t0\\t\\tN/A\\n\\nLegend:\\n\\n  X    = Self\\n  SYS  = ConnectiFinished. Next: write the analysis in the dashboard's Report tab.\n"}
+,{"stream_name":"stdout","time":5164.174089925,"data":"Finished. Next: write the analysis in the dashboard's Report tab.\n"}
+,{"stream_name":"stdout","time":5164.299936845,"data":"# Autopilot summary\n"}
+,{"stream_name":"stdout","time":5164.299971039,"data":"\n"}
+,{"stream_name":"stdout","time":5164.299977298,"data":"- mode: **gpu**, state: **done**\n"}
+,{"stream_name":"stdout","time":5164.299982336,"data":"- hardware: 2 x 15.0 GiB (detected)\n"}
+,{"stream_name":"stdout","time":5164.299987198,"data":"\n"}
+,{"stream_name":"stdout","time":5164.299991732,"data":"## Decisions and why\n"}
+,{"stream_name":"stdout","time":5164.299995902,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300000181,"data":"- 2 GPU(s) x 15.0 GiB; dtype fp16 (no native bf16: fp16).\n"}
+,{"stream_name":"stdout","time":5164.300004751,"data":"- scaling tier: llama-3b (3.21B) is the largest candidate that fits ONE GPU (7.65 GiB of 15): a single-GPU baseline exists, so scaling efficiency can be computed.\n"}
+,{"stream_name":"stdout","time":5164.300009234,"data":"- premise tier: llama-8b (8.03B) does NOT fit one GPU (16 GiB) but fits split across GPUs (best: TP1xPP2, 8.01 GiB per GPU): the project's premise, demonstrated.\n"}
+,{"stream_name":"stdout","time":5164.300013629,"data":"- library comparison skipped: neither DeepSpeed nor vLLM is installed (see requirements-gpu.txt).\n"}
+,{"stream_name":"stdout","time":5164.30001783,"data":"- interconnect comparison pairs: none (all GPU pairs use the same link class, or topology unavailable).\n"}
+,{"stream_name":"stdout","time":5164.300022035,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300025896,"data":"## Stages\n"}
+,{"stream_name":"stdout","time":5164.300029874,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300033648,"data":"| stage | state | detail |\n"}
+,{"stream_name":"stdout","time":5164.300038451,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5164.300042832,"data":"| Check hardware | done | 2 GPU(s), 15.0 GiB each [detected] |\n"}
+,{"stream_name":"stdout","time":5164.300047701,"data":"| Decide what to run | done | fp16, 2 GPUs; scaling=llama-3b; premise=llama-8b |\n"}
+,{"stream_name":"stdout","time":5164.300052533,"data":"| Generate model weights | skipped | not needed: no library comparison planned and no external model |\n"}
+,{"stream_name":"stdout","time":5164.300070746,"data":"| GPU correctness tests | done | GPU/NCCL equivalence tests passed |\n"}
+,{"stream_name":"stdout","time":5164.300074284,"data":"| Scaling programme (model fits one GPU) | warn | 1 sub-step(s) failed and were skipped; first:  |\n"}
+,{"stream_name":"stdout","time":5164.300077809,"data":"| Premise programme (model needs several GPUs) | warn | 1 sub-step(s) failed and were skipped; first:  |\n"}
+,{"stream_name":"stdout","time":5164.300081442,"data":"| Write summary | done | AUTOPILOT_SUMMARY.md |\n"}
+,{"stream_name":"stdout","time":5164.300085112,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300088996,"data":"## Planned/executed commands\n"}
+,{"stream_name":"stdout","time":5164.300092127,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300095006,"data":"    /usr/bin/python3 -m pytest -q -x -p no:cacheprovider /kaggle/working/Multi-GPU-Parallel-Inference/tests/test_gpu_nccl.py\n"}
+,{"stream_name":"stdout","time":5164.300098613,"data":"    /usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling --preset llama-3b --skip env tests libs\n"}
+,{"stream_name":"stdout","time":5164.300103723,"data":"    /usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise --preset llama-8b --skip env tests libs baseline comm\n"}
+,{"stream_name":"stdout","time":5164.300107539,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300110867,"data":"## Results\n"}
+,{"stream_name":"stdout","time":5164.300113909,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300116834,"data":"- scaling: `/kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling` (raw.jsonl, comm.jsonl, plots/, report_draft.md)\n"}
+,{"stream_name":"stdout","time":5164.300120177,"data":"- premise: `/kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise` (raw.jsonl, comm.jsonl, plots/, report_draft.md)\n"}
+,{"stream_name":"stdout","time":5164.300123509,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300127096,"data":"## What is NOT automatic\n"}
+,{"stream_name":"stdout","time":5164.300130452,"data":"\n"}
+,{"stream_name":"stdout","time":5164.300133611,"data":"The written analysis and conclusions (dashboard -\u003e Report tab) and the choice of a real, licensed model if the client names one.\n"}
+,{"stream_name":"stdout","time":5164.300137535,"data":"\n"}
+,{"stream_name":"stdout","time":5183.88536479,"data":"....ssssss                                                               [100%]\r\n"}
+,{"stream_name":"stdout","time":5183.885412227,"data":"=========================== short test summary info ============================\r\n"}
+,{"stream_name":"stdout","time":5183.88541691,"data":"SKIPPED [6] tests/test_gpu_nccl.py:26: needs 4 GPUs, found 2\r\n"}
+,{"stream_name":"stdout","time":5183.885419572,"data":"4 passed, 6 skipped, 5 deselected in 17.75s\r\n"}
+,{"stream_name":"stdout","time":5714.673141469,"data":"| llama-1b b4 s256 prefill fp16 | TP2xPP1 | 2 | 9330.9 | 0.87 | 0.1097 | 0.31 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5714.673223563,"data":"| llama-1b b8 s128 prefill fp16 | single-GPU HF | 1 | 5930.3 | 1.00 | 0.1727 | 0.00 | n/a | 2.47 | 2.58 |\r\n"}
+,{"stream_name":"stdout","time":5714.673231549,"data":"| llama-1b b8 s128 prefill fp16 | TP1xPP2 m=8 | 2 | 9285.9 | 0.78 | 0.1103 | 0.05 | 0.06 / 0.11 | 1.50 | 1.52 |\r\n"}
+,{"stream_name":"stdout","time":5714.67324391,"data":"| llama-1b b8 s128 prefill fp16 | TP2xPP1 | 2 | 4969.6 | 0.42 | 0.2061 | 0.24 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5714.673247549,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP1 | 1 | 7126.2 | 1.18 | 0.2874 | 0.00 | n/a | 3.00 | 3.18 |\r\n"}
+,{"stream_name":"stdout","time":5714.673251151,"data":"| llama-1b b8 s256 prefill fp16 | single-GPU HF | 1 | 6031.3 | 1.00 | 0.3396 | 0.00 | n/a | 2.47 | 2.75 |\r\n"}
+,{"stream_name":"stdout","time":5714.673254597,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP2 m=4 | 2 | 12494.3 | 1.04 | 0.1639 | 0.17 | 0.19 / 0.20 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5714.673258032,"data":"| llama-1b b8 s256 prefill fp16 | TP2xPP1 | 2 | 11697.7 | 0.97 | 0.1751 | 0.39 | n/a | 1.76 | 1.87 |\r\n"}
+,{"stream_name":"stdout","time":5714.673261691,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP1 | 1 | 204.1 | 1.16 | 0.6271 | 0.00 | n/a | 3.00 | 3.24 |\r\n"}
+,{"stream_name":"stdout","time":5714.673271072,"data":"| llama-1b b8 s256 16 new tokens fp16 | single-GPU HF | 1 | 175.9 | 1.00 | 0.7278 | 0.00 | n/a | 2.47 | 2.81 |\r\n"}
+,{"stream_name":"stdout","time":5714.673273701,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP2 m=1 | 2 | 253.1 | 0.72 | 0.5057 | 0.50 | 0.24 / 0.50 | 1.50 | 1.72 |\r\n"}
+,{"stream_name":"stdout","time":5714.673276112,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP2xPP1 | 2 | 218.8 | 0.62 | 0.5851 | 0.22 | n/a | 1.76 | 1.91 |\r\n"}
+,{"stream_name":"stdout","time":5714.673278421,"data":"| llama-1b b8 s512 prefill fp16 | single-GPU HF | 1 | 4654.9 | 1.00 | 0.8799 | 0.00 | n/a | 2.47 | 3.31 |\r\n"}
+,{"stream_name":"stdout","time":5714.673280888,"data":"| llama-1b b8 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 11998.5 | 1.29 | 0.3414 | 0.06 | 0.10 / 0.11 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5714.673283234,"data":"| llama-1b b8 s512 prefill fp16 | TP2xPP1 | 2 | 10511.4 | 1.13 | 0.3897 | 0.35 | n/a | 1.76 | 1.80 |\r\n"}
+,{"stream_name":"stdout","time":5714.673285614,"data":"plots written to results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5714.673287946,"data":"plots written to results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5714.673290184,"data":"wrote results/full/report_draft.md\r\n"}
+,{"stream_name":"stdout","time":5714.673292392,"data":"+ /usr/bin/python3 scripts/record_env.py\r\n"}
+,{"stream_name":"stdout","time":5714.673294626,"data":"+ nvidia-smi topo -m\r\n"}
+,{"stream_name":"stdout","time":5714.673296974,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 8 --seq 256 --new-tokens 0 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.67330095,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 8 --seq 256 --new-tokens 16 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673303577,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 1 --seq 256 --new-tokens 0 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673305996,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 4 --seq 256 --new-tokens 0 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673308459,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 8 --seq 128 --new-tokens 0 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673310943,"data":"+ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-1b --impl hf --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --label programme --out results/full/raw.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673316299,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 8 --seq 256 --new-tokens 0 --scatter both --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673335328,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 8 --seq 256 --new-tokens 16 --scatter both --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673339456,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 --pp 2 --micro 1 --batch 1 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673343401,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 4 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673347227,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 8 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673351273,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 8 --seq 128 256 512 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673355839,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 2 --pp 1 --micro 1 --batch 1 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673359698,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 4 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673363476,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 8 --seq 256 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673367212,"data":"+ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-1b --dtype fp16 --out results/full/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 8 --seq 128 256 512 --new-tokens 0 --label programme\r\n"}
+,{"stream_name":"stdout","time":5714.673370906,"data":"+ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 bench/comm_microbench.py --label all2 --out results/full/comm.jsonl\r\n"}
+,{"stream_name":"stdout","time":5714.673374918,"data":"+ /usr/bin/python3 bench/analyze.py results/full/raw.jsonl --out results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5714.673378325,"data":"+ /usr/bin/python3 bench/analyze_comm.py results/full/comm.jsonl --out results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5714.673381762,"data":"+ /usr/bin/python3 bench/make_report.py --raw results/full/raw.jsonl --comm results/full/comm.jsonl --plots results/full/plots --out results/full/report_draft.md\r\n"}
+,{"stream_name":"stdout","time":5723.829961382,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_device.py\", line 116, in __torch_function__\r\n"}
+,{"stream_name":"stdout","time":5723.830006731,"data":"    return func(*args, **kwargs)\r\n"}
+,{"stream_name":"stdout","time":5723.830013551,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1002.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 346.81 MiB is free. Including non-PyTorch memory, this process has 14.22 GiB memory in use. Of the allocated memory 13.98 GiB is allocated by PyTorch, and 129.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\r\n"}
+,{"stream_name":"stdout","time":5778.528116861,"data":"{\"latency_s_mean\": 0.648109756000243, \"ttft_s\": 0.2732663719998527, \"tpot_s\": 0.053549054857198616, \"tokens_per_s\": 49.374353192097296, \"comm_fraction_mean\": 0.1837564219776921, \"bubble_measured_idle_frac\": null}\r\n"}
+,{"stream_name":"stdout","time":5778.528157271,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\r\n"}
+,{"stream_name":"stdout","time":5778.528162755,"data":"  return func(*args, **kwargs)\r\n"}
+,{"stream_name":"stdout","time":5840.502230119,"data":"{\"latency_s_mean\": 2.101269414666907, \"ttft_s\": 0.4047685920004369, \"tpot_s\": 0.24235726038092428, \"tokens_per_s\": 15.228889630543943, \"comm_fraction_mean\": 0.26900527641860894, \"bubble_measured_idle_frac\": 0.12561887286815415}\r\n"}
+,{"stream_name":"stdout","time":5840.502273114,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\r\n"}
+,{"stream_name":"stdout","time":5840.50228008,"data":"  return func(*args, **kwargs)\r\n"}
+,{"stream_name":"stdout","time":5840.727861633,"data":"+ /usr/bin/python3 bench/analyze.py results/full/raw.jsonl --out results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5841.387849159,"data":"| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |\r\n"}
+,{"stream_name":"stdout","time":5841.387878736,"data":"|---|---|---|---|---|---|---|---|---|---|\r\n"}
+,{"stream_name":"stdout","time":5841.38788461,"data":"| llama-1b b1 s256 prefill fp16 | single-GPU HF | 1 | 4931.6 | 1.00 | 0.0519 | 0.00 | n/a | 2.47 | 2.51 |\r\n"}
+,{"stream_name":"stdout","time":5841.387889964,"data":"| llama-1b b1 s256 prefill fp16 | TP1xPP2 m=1 | 2 | 5847.0 | 0.59 | 0.0438 | 0.25 | 0.26 / 0.50 | 1.50 | 1.53 |\r\n"}
+,{"stream_name":"stdout","time":5841.387894998,"data":"| llama-1b b1 s256 prefill fp16 | TP2xPP1 | 2 | 6825.4 | 0.69 | 0.0375 | 0.29 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5841.38789984,"data":"| llama-1b b4 s256 prefill fp16 | single-GPU HF | 1 | 5363.0 | 1.00 | 0.1909 | 0.00 | n/a | 2.47 | 2.61 |\r\n"}
+,{"stream_name":"stdout","time":5841.387904179,"data":"| llama-1b b4 s256 prefill fp16 | TP1xPP2 m=4 | 2 | 11305.3 | 1.05 | 0.0906 | 0.09 | 0.09 / 0.20 | 1.50 | 1.53 |\r\n"}
+,{"stream_name":"stdout","time":5841.387908669,"data":"| llama-1b b4 s256 prefill fp16 | TP2xPP1 | 2 | 9330.9 | 0.87 | 0.1097 | 0.31 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5841.387913215,"data":"| llama-1b b8 s128 prefill fp16 | single-GPU HF | 1 | 5930.3 | 1.00 | 0.1727 | 0.00 | n/a | 2.47 | 2.58 |\r\n"}
+,{"stream_name":"stdout","time":5841.387917843,"data":"| llama-1b b8 s128 prefill fp16 | TP1xPP2 m=8 | 2 | 9285.9 | 0.78 | 0.1103 | 0.05 | 0.06 / 0.11 | 1.50 | 1.52 |\r\n"}
+,{"stream_name":"stdout","time":5841.387922349,"data":"| llama-1b b8 s128 prefill fp16 | TP2xPP1 | 2 | 4969.6 | 0.42 | 0.2061 | 0.24 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5841.387926976,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP1 | 1 | 7126.2 | 1.18 | 0.2874 | 0.00 | n/a | 3.00 | 3.18 |\r\n"}
+,{"stream_name":"stdout","time":5841.38794316,"data":"| llama-1b b8 s256 prefill fp16 | single-GPU HF | 1 | 6031.3 | 1.00 | 0.3396 | 0.00 | n/a | 2.47 | 2.75 |\r\n"}
+,{"stream_name":"stdout","time":5841.387946933,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP2 m=4 | 2 | 12494.3 | 1.04 | 0.1639 | 0.17 | 0.19 / 0.20 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5841.387950353,"data":"| llama-1b b8 s256 prefill fp16 | TP2xPP1 | 2 | 11697.7 | 0.97 | 0.1751 | 0.39 | n/a | 1.76 | 1.87 |\r\n"}
+,{"stream_name":"stdout","time":5841.387953846,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP1 | 1 | 204.1 | 1.16 | 0.6271 | 0.00 | n/a | 3.00 | 3.24 |\r\n"}
+,{"stream_name":"stdout","time":5841.387957287,"data":"| llama-1b b8 s256 16 new tokens fp16 | single-GPU HF | 1 | 175.9 | 1.00 | 0.7278 | 0.00 | n/a | 2.47 | 2.81 |\r\n"}
+,{"stream_name":"stdout","time":5841.387960733,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP2 m=1 | 2 | 253.1 | 0.72 | 0.5057 | 0.50 | 0.24 / 0.50 | 1.50 | 1.72 |\r\n"}
+,{"stream_name":"stdout","time":5841.387964406,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP2xPP1 | 2 | 218.8 | 0.62 | 0.5851 | 0.22 | n/a | 1.76 | 1.91 |\r\n"}
+,{"stream_name":"stdout","time":5841.38796907,"data":"| llama-1b b8 s512 prefill fp16 | single-GPU HF | 1 | 4654.9 | 1.00 | 0.8799 | 0.00 | n/a | 2.47 | 3.31 |\r\n"}
+,{"stream_name":"stdout","time":5841.387972641,"data":"| llama-1b b8 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 11998.5 | 1.29 | 0.3414 | 0.06 | 0.10 / 0.11 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5841.387977753,"data":"| llama-1b b8 s512 prefill fp16 | TP2xPP1 | 2 | 10511.4 | 1.13 | 0.3897 | 0.35 | n/a | 1.76 | 1.80 |\r\n"}
+,{"stream_name":"stdout","time":5841.387981423,"data":"| llama-8b b4 s128 8 new tokens fp16 | TP1xPP2 m=4 | 2 | 15.2 | n/a | 2.1013 | 0.27 | 0.13 / 0.20 | 8.03 | 8.10 |\r\n"}
+,{"stream_name":"stdout","time":5841.387985052,"data":"| llama-8b b4 s128 8 new tokens fp16 | TP2xPP1 | 2 | 49.4 | n/a | 0.6481 | 0.18 | n/a | 8.56 | 8.65 |\r\n"}
+,{"stream_name":"stdout","time":5844.778667169,"data":"plots written to results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5844.931486977,"data":"+ /usr/bin/python3 bench/analyze_comm.py results/full/comm.jsonl --out results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5846.452916465,"data":"plots written to results/full/plots\r\n"}
+,{"stream_name":"stdout","time":5846.554991643,"data":"+ /usr/bin/python3 bench/make_report.py --raw results/full/raw.jsonl --comm results/full/comm.jsonl --plots results/full/plots --out results/full/report_draft.md\r\n"}
+,{"stream_name":"stdout","time":5846.643860784,"data":"wrote results/full/report_draft.md\r\n"}
+,{"stream_name":"stdout","time":5846.763428719,"data":"| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |\r\n"}
+,{"stream_name":"stdout","time":5846.763461109,"data":"|---|---|---|---|---|---|---|---|---|---|\r\n"}
+,{"stream_name":"stdout","time":5846.763465426,"data":"| llama-1b b1 s256 prefill fp16 | single-GPU HF | 1 | 4931.6 | 1.00 | 0.0519 | 0.00 | n/a | 2.47 | 2.51 |\r\n"}
+,{"stream_name":"stdout","time":5846.763469301,"data":"| llama-1b b1 s256 prefill fp16 | TP1xPP2 m=1 | 2 | 5847.0 | 0.59 | 0.0438 | 0.25 | 0.26 / 0.50 | 1.50 | 1.53 |\r\n"}
+,{"stream_name":"stdout","time":5846.763472814,"data":"| llama-1b b1 s256 prefill fp16 | TP2xPP1 | 2 | 6825.4 | 0.69 | 0.0375 | 0.29 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5846.763476271,"data":"| llama-1b b4 s256 prefill fp16 | single-GPU HF | 1 | 5363.0 | 1.00 | 0.1909 | 0.00 | n/a | 2.47 | 2.61 |\r\n"}
+,{"stream_name":"stdout","time":5846.76348145,"data":"| llama-1b b4 s256 prefill fp16 | TP1xPP2 m=4 | 2 | 11305.3 | 1.05 | 0.0906 | 0.09 | 0.09 / 0.20 | 1.50 | 1.53 |\r\n"}
+,{"stream_name":"stdout","time":5846.763497518,"data":"| llama-1b b4 s256 prefill fp16 | TP2xPP1 | 2 | 9330.9 | 0.87 | 0.1097 | 0.31 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5846.763500218,"data":"| llama-1b b8 s128 prefill fp16 | single-GPU HF | 1 | 5930.3 | 1.00 | 0.1727 | 0.00 | n/a | 2.47 | 2.58 |\r\n"}
+,{"stream_name":"stdout","time":5846.763502544,"data":"| llama-1b b8 s128 prefill fp16 | TP1xPP2 m=8 | 2 | 9285.9 | 0.78 | 0.1103 | 0.05 | 0.06 / 0.11 | 1.50 | 1.52 |\r\n"}
+,{"stream_name":"stdout","time":5846.763504929,"data":"| llama-1b b8 s128 prefill fp16 | TP2xPP1 | 2 | 4969.6 | 0.42 | 0.2061 | 0.24 | n/a | 1.76 | 1.78 |\r\n"}
+,{"stream_name":"stdout","time":5846.763507329,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP1 | 1 | 7126.2 | 1.18 | 0.2874 | 0.00 | n/a | 3.00 | 3.18 |\r\n"}
+,{"stream_name":"stdout","time":5846.763509665,"data":"| llama-1b b8 s256 prefill fp16 | single-GPU HF | 1 | 6031.3 | 1.00 | 0.3396 | 0.00 | n/a | 2.47 | 2.75 |\r\n"}
+,{"stream_name":"stdout","time":5846.763512029,"data":"| llama-1b b8 s256 prefill fp16 | TP1xPP2 m=4 | 2 | 12494.3 | 1.04 | 0.1639 | 0.17 | 0.19 / 0.20 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5846.763514386,"data":"| llama-1b b8 s256 prefill fp16 | TP2xPP1 | 2 | 11697.7 | 0.97 | 0.1751 | 0.39 | n/a | 1.76 | 1.87 |\r\n"}
+,{"stream_name":"stdout","time":5846.763516774,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP1 | 1 | 204.1 | 1.16 | 0.6271 | 0.00 | n/a | 3.00 | 3.24 |\r\n"}
+,{"stream_name":"stdout","time":5846.763519078,"data":"| llama-1b b8 s256 16 new tokens fp16 | single-GPU HF | 1 | 175.9 | 1.00 | 0.7278 | 0.00 | n/a | 2.47 | 2.81 |\r\n"}
+,{"stream_name":"stdout","time":5846.763521382,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP1xPP2 m=1 | 2 | 253.1 | 0.72 | 0.5057 | 0.50 | 0.24 / 0.50 | 1.50 | 1.72 |\r\n"}
+,{"stream_name":"stdout","time":5846.763523841,"data":"| llama-1b b8 s256 16 new tokens fp16 | TP2xPP1 | 2 | 218.8 | 0.62 | 0.5851 | 0.22 | n/a | 1.76 | 1.91 |\r\n"}
+,{"stream_name":"stdout","time":5846.763527128,"data":"| llama-1b b8 s512 prefill fp16 | single-GPU HF | 1 | 4654.9 | 1.00 | 0.8799 | 0.00 | n/a | 2.47 | 3.31 |\r\n"}
+,{"stream_name":"stdout","time":5846.76353131,"data":"| llama-1b b8 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 11998.5 | 1.29 | 0.3414 | 0.06 | 0.10 / 0.11 | 1.50 | 1.56 |\r\n"}
+,{"stream_name":"stdout","time":5846.763533756,"data":"| llama-1b b8 s512 prefill fp16 | TP2xPP1 | 2 | 10511.4 | 1.13 | 0.3897 | 0.35 | n/a | 1.76 | 1.80 |\r\n"}
+,{"stream_name":"stdout","time":5846.763536236,"data":"| llama-8b b4 s128 8 new tokens fp16 | TP1xPP2 m=4 | 2 | 15.2 | n/a | 2.1013 | 0.27 | 0.13 / 0.20 | 8.03 | 8.10 |\r\n"}
+,{"stream_name":"stdout","time":5846.763538678,"data":"| llama-8b b4 s128 8 new tokens fp16 | TP2xPP1 | 2 | 49.4 | n/a | 0.6481 | 0.18 | n/a | 8.56 | 8.65 |\r\n"}
+,{"stream_name":"stdout","time":5846.934266287,"data":"zip exists: True\n"}
+,{"stream_name":"stderr","time":5849.897521976,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5849.897559088,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5850.027490554,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5850.027521073,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5850.731712685,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5850.814452233,"data":"[NbConvertApp] Writing 38688 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5853.340671334,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5853.83910406,"data":"[NbConvertApp] Writing 318813 bytes to __results__.html\n"}
+]

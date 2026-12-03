@@ -4,7 +4,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOC = (ROOT / "docs" / "traceability.md").read_text()
-ALLOWED = ("verified-cpu", "rehearsed-cpu", "untested", "needs-gpu", "tooling verified-cpu", "tooling")
+ALLOWED = ("verified-cpu", "verified-gpu", "rehearsed-cpu", "untested", "needs-gpu", "tooling verified-cpu", "tooling")
 ROWS = [l for l in DOC.splitlines() if re.match(r"^\| R\d+ ", l)]
 
 

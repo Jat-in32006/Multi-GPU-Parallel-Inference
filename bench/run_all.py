@@ -115,7 +115,10 @@ def main():
                     "--out", raw], a.dry_run)
     if stage("analyze"):
         sh([PY, "bench/analyze.py", raw, "--out", out / "plots"], a.dry_run)
-        sh([PY, "bench/analyze_comm.py", comm_f, "--out", out / "plots"], a.dry_run)
+        # the comm stage can be skipped (e.g. the premise tier); analysing a file that was never
+        # produced used to kill the whole run at the last step
+        if comm_f.exists() or stage("comm"):
+            sh([PY, "bench/analyze_comm.py", comm_f, "--out", out / "plots"], a.dry_run)
         sh([PY, "bench/make_report.py", "--raw", raw, "--comm", comm_f, "--plots", out / "plots", "--out", out / "report_draft.md"], a.dry_run)
 
 

@@ -1,18 +1,18 @@
 {
   "version": 1,
   "state": "done",
-  "mode": "rehearsal",
-  "started": 1796229138.0449579,
-  "updated": 1796229404.5839498,
+  "mode": "gpu",
+  "started": 1796237687.6268516,
+  "updated": 1796242822.7899575,
   "message": "Finished. Next: write the analysis in the dashboard's Report tab.",
   "hardware": {
     "n": 2,
-    "mem_gib": 1.0,
+    "mem_gib": 15.0,
     "bf16": false,
-    "cuda": false,
+    "cuda": true,
     "names": [
-      "CPU process",
-      "CPU process"
+      "Tesla T4",
+      "Tesla T4"
     ],
     "libs": {
       "deepspeed": false,
@@ -20,113 +20,152 @@
     },
     "ready": true,
     "blockers": [],
-    "source": "CPU rehearsal (2 gloo processes, tiny model)",
+    "source": "detected",
     "link_classes": []
   },
   "decisions": {
     "ok": true,
     "errors": [],
     "notes": [
-      "2 GPU(s) x 1.0 GiB; dtype fp32 (rehearsal).",
-      "scaling tier: llama-tiny (0.20M) is the largest candidate that fits ONE GPU (0.0008 GiB of 1): a single-GPU baseline exists, so scaling efficiency can be computed.",
+      "2 GPU(s) x 15.0 GiB; dtype fp16 (no native bf16: fp16).",
+      "scaling tier: llama-3b (3.21B) is the largest candidate that fits ONE GPU (7.65 GiB of 15): a single-GPU baseline exists, so scaling efficiency can be computed.",
+      "premise tier: llama-8b (8.03B) does NOT fit one GPU (16 GiB) but fits split across GPUs (best: TP1xPP2, 8.01 GiB per GPU): the project's premise, demonstrated.",
       "library comparison skipped: neither DeepSpeed nor vLLM is installed (see requirements-gpu.txt).",
       "interconnect comparison pairs: none (all GPU pairs use the same link class, or topology unavailable)."
     ],
     "gpus": 2,
-    "dtype": "fp32",
-    "gpu_mem_gib": 1.0,
+    "dtype": "fp16",
+    "gpu_mem_gib": 15.0,
     "headroom": 0.25,
     "libs": [],
     "gpu_sets": "",
     "scaling": {
-      "preset": "llama-tiny",
-      "params_b": 0.0002,
-      "batch": 4,
-      "seq": 8,
-      "new_tokens": 4,
+      "preset": "llama-3b",
+      "params_b": 3.21275,
+      "batch": 16,
+      "seq": 512,
+      "new_tokens": 32,
       "micro": [
         1,
-        2
+        2,
+        4,
+        8
       ],
       "batch_sweep": [
-        2
+        1,
+        4,
+        16,
+        64
       ],
       "seq_sweep": [
-        16
+        128,
+        512,
+        2048
       ],
-      "one_gpu_gib": 0.0008,
+      "one_gpu_gib": 7.6478,
       "best_split": {
         "tp": 1,
         "pp": 2,
-        "gib_per_gpu": 0.0004
+        "gib_per_gpu": 3.8239
       }
     },
-    "premise": null,
-    "backend": "gloo"
+    "premise": {
+      "preset": "llama-8b",
+      "params_b": 8.03026,
+      "batch": 16,
+      "seq": 512,
+      "new_tokens": 32,
+      "micro": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "batch_sweep": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "seq_sweep": [
+        128,
+        512,
+        2048
+      ],
+      "one_gpu_gib": 16.02,
+      "best_split": {
+        "tp": 1,
+        "pp": 2,
+        "gib_per_gpu": 8.01
+      }
+    },
+    "backend": null
   },
   "stages": [
     {
       "id": "readiness",
       "label": "Check hardware",
       "state": "done",
-      "started": 1796229138.059632,
-      "ended": 1796229138.0612688,
-      "detail": "2 GPU(s), 1.0 GiB each [CPU rehearsal (2 gloo processes, tiny model)]"
+      "started": 1796237687.6282597,
+      "ended": 1796237687.8054776,
+      "detail": "2 GPU(s), 15.0 GiB each [detected]"
     },
     {
       "id": "decide",
       "label": "Decide what to run",
       "state": "done",
-      "started": 1796229138.0612688,
-      "ended": 1796229138.0654807,
-      "detail": "fp32, 2 GPUs; scaling=llama-tiny; premise=-"
+      "started": 1796237687.8056893,
+      "ended": 1796237687.8064682,
+      "detail": "fp16, 2 GPUs; scaling=llama-3b; premise=llama-8b"
     },
     {
       "id": "checkpoint",
       "label": "Generate model weights",
       "state": "skipped",
       "started": null,
-      "ended": 1796229138.0676994,
+      "ended": 1796237687.8066611,
       "detail": "not needed: no library comparison planned and no external model"
     },
     {
       "id": "gate",
       "label": "GPU correctness tests",
       "state": "done",
-      "started": 1796229138.0683985,
-      "ended": 1796229168.7736585,
-      "detail": "rehearsal gate (CPU tensor-parallel layer tests) passed"
+      "started": 1796237687.8068237,
+      "ended": 1796237708.885695,
+      "detail": "GPU/NCCL equivalence tests passed"
     },
     {
       "id": "tier-scaling",
       "label": "Scaling programme (model fits one GPU)",
-      "state": "done",
-      "started": 1796229168.7770586,
-      "ended": 1796229404.5729392,
-      "detail": "results in E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling"
+      "state": "warn",
+      "started": 1796237708.88608,
+      "ended": 1796239710.4875834,
+      "detail": "1 sub-step(s) failed and were skipped; first: "
     },
     {
       "id": "tier-premise",
       "label": "Premise programme (model needs several GPUs)",
-      "state": "skipped",
-      "started": null,
-      "ended": 1796229404.5759537,
-      "detail": "no model qualifies for this tier on this hardware (see decisions)"
+      "state": "warn",
+      "started": 1796239710.4879265,
+      "ended": 1796242822.789003,
+      "detail": "1 sub-step(s) failed and were skipped; first: "
     },
     {
       "id": "summary",
       "label": "Write summary",
       "state": "done",
-      "started": 1796229404.5799522,
-      "ended": 1796229404.5819473,
+      "started": 1796242822.7894237,
+      "ended": 1796242822.7897055,
       "detail": "AUTOPILOT_SUMMARY.md"
     }
   ],
   "outputs": {
-    "scaling": "E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling"
+    "scaling": "/kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling",
+    "premise": "/kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise"
   },
   "commands": [
-    "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest -q -x -p no:cacheprovider E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\tests\\test_tp_layers.py",
-    "C:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python312\\python.exe E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\bench\\run_all.py --gpus 2 --arch llama --dtype fp32 --batch 4 --seq 8 --new-tokens 4 --micro 1 2 --batch-sweep 2 --seq-sweep 16 --label scaling --out E:\\Multi-GPU-Parallel-Inference\\extracted\\Multi-GPU-Parallel-Inference\\results\\autopilot\\scaling --preset llama-tiny --backend gloo --skip env tests libs"
+    "/usr/bin/python3 -m pytest -q -x -p no:cacheprovider /kaggle/working/Multi-GPU-Parallel-Inference/tests/test_gpu_nccl.py",
+    "/usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling --preset llama-3b --skip env tests libs",
+    "/usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise --preset llama-8b --skip env tests libs baseline comm"
   ]
 }

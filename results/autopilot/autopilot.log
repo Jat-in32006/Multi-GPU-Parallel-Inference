@@ -133,3 +133,919 @@ wrote E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\res
 + C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/analyze.py E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
 + C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/analyze_comm.py E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\comm.jsonl --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots
 + C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe bench/make_report.py --raw E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\raw.jsonl --comm E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\comm.jsonl --plots E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\plots --out E:\Multi-GPU-Parallel-Inference\extracted\Multi-GPU-Parallel-Inference\results\autopilot\scaling\report_draft.md
+
+$ /usr/bin/python3 -m pytest -q -x -p no:cacheprovider /kaggle/working/Multi-GPU-Parallel-Inference/tests/test_gpu_nccl.py
+..s..ssssssssss                                                          [100%]
+4 passed, 11 skipped in 19.00s
+
+$ /usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling --preset llama-3b --skip env tests libs
+{"latency_s_mean": 3.7857730187999947, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2163.890956832029, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 9.151567271199998, "ttft_s": 4.852847238999999, "tpot_s": 0.13866838813548382, "tokens_per_s": 55.94670124004499, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 0.2965704143999915, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1726.4028208473067, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 1.0568059851999805, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1937.9148383725844, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 19.507806624, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1679.73779069997, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+{"latency_s_mean": 0.8806251355999961, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2325.6206497043, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+Traceback (most recent call last):
+  File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 296, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 171, in main
+    run_once()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 161, in run_once
+    return model(ids, use_cache=False, logits_to_keep=1).logits
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 456, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 392, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 297, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/llama/modeling_llama.py", line 257, in forward
+    attn_output, attn_weights = attention_interface(
+                                ~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py", line 170, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+        query,
+    ...<6 lines>...
+        **sdpa_kwargs,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 4.85 GiB is free. Including non-PyTorch memory, this process has 9.71 GiB memory in use. Of the allocated memory 9.20 GiB is allocated by PyTorch, and 390.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+!! failed (rc=1), continuing
+{"latency_s_mean": 3.6019574239999885, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2274.3189426439003, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:01:44.349407292 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:02:09.843962305 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:02:09.041728125 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 3.0196105306000165, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2712.9326504144215, "comm_fraction_mean": 0.295227210193597, "bubble_measured_idle_frac": 0.29945334037040294}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:03:05.190791625 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:03:06.857100235 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.314262559600047, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3539.7885023969575, "comm_fraction_mean": 0.22672002960680604, "bubble_measured_idle_frac": 0.2316870904570994}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:03:55.208431646 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:03:55.270295206 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.023343144400042, "ttft_s": null, "tpot_s": null, "tokens_per_s": 4048.744782946383, "comm_fraction_mean": 0.1909809132849249, "bubble_measured_idle_frac": 0.1933831325452276}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:04:42.824385751 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:04:42.841654031 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.1345316994000085, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3837.8441520932547, "comm_fraction_mean": 0.16995917154829715, "bubble_measured_idle_frac": 0.17571688003355115}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:05:33.505757802 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 2.2754316748000063, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3600.1959938964183, "comm_fraction_mean": 0.4086613876119881, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+6 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 2 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 4 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+{"latency_s_mean": 6.91072869279999, "ttft_s": 3.4333953409999936, "tpot_s": 0.11217204360645149, "tokens_per_s": 74.08770084310099, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:07:25.637471262 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:07:49.648923711 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:07:49.175549415 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.444696197799954, "ttft_s": 3.261300789500069, "tpot_s": 0.07043210994515757, "tokens_per_s": 94.03646804148312, "comm_fraction_mean": 0.5002722346472566, "bubble_measured_idle_frac": 0.2456086138500441}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:09:21.763884971 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:09:21.975815447 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.140193100999977, "ttft_s": 2.603616383500139, "tpot_s": 0.08182505540322059, "tokens_per_s": 99.60715287143495, "comm_fraction_mean": 0.34785545846510996, "bubble_measured_idle_frac": 0.15813648371235117}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:10:48.616491597 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:10:48.778005698 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.893547624199982, "ttft_s": 2.19133144500006, "tpot_s": 0.11942632836128782, "tokens_per_s": 86.87466915472686, "comm_fraction_mean": 0.23139350113299353, "bubble_measured_idle_frac": 0.0919188587369544}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:12:21.374077547 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:12:22.655378799 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 8.571154252000042, "ttft_s": 2.1839438760000576, "tpot_s": 0.20603904438709628, "tokens_per_s": 59.73524509613475, "comm_fraction_mean": 0.16212554434491608, "bubble_measured_idle_frac": 0.056379691749785396}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:14:32.291356520 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 3.866189617000009, "ttft_s": 2.2725987730001407, "tpot_s": 0.051406156258060276, "tokens_per_s": 132.43013165952507, "comm_fraction_mean": 0.24777599546386053, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+6 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 2 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 4 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:15:30.069740747 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:15:30.506304720 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.15665932900005827, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3268.2381781413706, "comm_fraction_mean": 0.24353821906563627, "bubble_measured_idle_frac": 0.25130241570468614}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:15:57.670190247 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:15:57.089801913 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.527829541400024, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3880.040504303435, "comm_fraction_mean": 0.12480492805223962, "bubble_measured_idle_frac": 0.14517697687400583}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 4 --batch 4 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:16:27.202480617 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:16:27.531318235 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.218785937799976, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3692.109211816409, "comm_fraction_mean": 0.05582387642336643, "bubble_measured_idle_frac": 0.12091247631796809}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:17:16.307166583 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:17:17.784662151 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 7.9743862028000425, "ttft_s": null, "tpot_s": null, "tokens_per_s": 4109.156387295889, "comm_fraction_mean": 0.053770994477381574, "bubble_measured_idle_frac": 0.07897600172114713}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 64 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:19:05.063136325 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:19:05.152636817 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.5318508829999246, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3850.703393492891, "comm_fraction_mean": 0.07098279598487975, "bubble_measured_idle_frac": 0.11397219885674026}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:19:35.277155638 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:19:35.485560846 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.2445846764000636, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3649.6729600500485, "comm_fraction_mean": 0.046971815036949215, "bubble_measured_idle_frac": 0.12704518049779215}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:20:25.567157411 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:20:25.874995237 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 8.41739491240005, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3892.8908933247217, "comm_fraction_mean": 0.05599805160900756, "bubble_measured_idle_frac": 0.07342268610884531}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+3 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 2048 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:22:18.994194369 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.13466553899997963, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3802.012035165711, "comm_fraction_mean": 0.34314349832880514, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:22:45.839924813 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.5450599407999561, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3757.3849162245474, "comm_fraction_mean": 0.33825395375737954, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 4 --batch 4 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:23:17.167828848 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 2.140305214199998, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3827.4914931055764, "comm_fraction_mean": 0.3699851432736315, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:24:14.583410773 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 8.835724320800091, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3708.581074995875, "comm_fraction_mean": 0.36858889387009564, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 8 --batch 64 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:25:40.424982035 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.5673288055999819, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3609.899549934056, "comm_fraction_mean": 0.3131485068103721, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:26:13.881604916 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 2.1163771373999225, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3870.765685015994, "comm_fraction_mean": 0.3692633912316765, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:27:10.904218980 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 9.079048745199998, "ttft_s": null, "tpot_s": null, "tokens_per_s": 3609.188684808429, "comm_fraction_mean": 0.35821162748633995, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+3 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-3b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 2048 --new-tokens 0 --dtype fp16 --iters 5 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank1]:[W1202 19:28:22.383230621 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:28:22.383230673 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:28:23.595970671 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 19:28:23.595995593 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+{"allreduce_busbw_GBps": [0.07, 0.295, 1.123, 1.878, 3.179, 3.823, 3.981, 4.036, 4.043], "p2p_GBps": {"1->0": 10.57, "0->1": 9.59}}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |
+|---|---|---|---|---|---|---|---|---|---|
+| llama-3b b1 s512 prefill fp16 | single-GPU HF | 1 | 1726.4 | 1.00 | 0.2966 | 0.00 | n/a | 6.43 | 6.54 |
+| llama-3b b1 s512 prefill fp16 | TP1xPP2 m=1 | 2 | 3268.2 | 0.95 | 0.1567 | 0.24 | 0.25 / 0.50 | 3.61 | 3.67 |
+| llama-3b b1 s512 prefill fp16 | TP2xPP1 | 2 | 3802.0 | 1.10 | 0.1347 | 0.34 | n/a | 4.00 | 4.04 |
+| llama-3b b4 s512 prefill fp16 | single-GPU HF | 1 | 1937.9 | 1.00 | 1.0568 | 0.00 | n/a | 6.43 | 6.84 |
+| llama-3b b4 s512 prefill fp16 | TP1xPP2 m=4 | 2 | 3880.0 | 1.00 | 0.5278 | 0.12 | 0.15 / 0.20 | 3.61 | 3.68 |
+| llama-3b b4 s512 prefill fp16 | TP2xPP1 | 2 | 3757.4 | 0.97 | 0.5451 | 0.34 | n/a | 4.00 | 4.05 |
+| llama-3b b16 s128 prefill fp16 | single-GPU HF | 1 | 2325.6 | 1.00 | 0.8806 | 0.00 | n/a | 6.43 | 6.69 |
+| llama-3b b16 s128 prefill fp16 | TP1xPP2 m=8 | 2 | 3850.7 | 0.83 | 0.5319 | 0.07 | 0.11 / 0.11 | 3.61 | 3.66 |
+| llama-3b b16 s128 prefill fp16 | TP2xPP1 | 2 | 3609.9 | 0.78 | 0.5673 | 0.31 | n/a | 4.00 | 4.03 |
+| llama-3b b16 s512 prefill fp16 | TP1xPP1 | 1 | 2274.3 | 1.05 | 3.6020 | 0.00 | n/a | 7.21 | 8.03 |
+| llama-3b b16 s512 prefill fp16 | single-GPU HF | 1 | 2163.9 | 1.00 | 3.7858 | 0.00 | n/a | 6.43 | 8.05 |
+| llama-3b b16 s512 prefill fp16 | TP1xPP2 m=4 | 2 | 4048.7 | 0.94 | 2.0233 | 0.19 | 0.19 / 0.20 | 3.61 | 3.86 |
+| llama-3b b16 s512 prefill fp16 | TP2xPP1 | 2 | 3870.8 | 0.89 | 2.1164 | 0.37 | n/a | 4.00 | 4.08 |
+| llama-3b b16 s512 32 new tokens fp16 | TP1xPP1 | 1 | 74.1 | 1.32 | 6.9107 | 0.00 | n/a | 7.21 | 8.97 |
+| llama-3b b16 s512 32 new tokens fp16 | single-GPU HF | 1 | 55.9 | 1.00 | 9.1516 | 0.00 | n/a | 6.43 | 8.96 |
+| llama-3b b16 s512 32 new tokens fp16 | TP1xPP2 m=2 | 2 | 99.6 | 0.89 | 5.1402 | 0.35 | 0.16 / 0.33 | 3.61 | 4.52 |
+| llama-3b b16 s512 32 new tokens fp16 | TP2xPP1 | 2 | 132.4 | 1.18 | 3.8662 | 0.25 | n/a | 4.00 | 4.98 |
+| llama-3b b16 s2048 prefill fp16 | TP1xPP2 m=8 | 2 | 3892.9 | n/a | 8.4174 | 0.06 | 0.07 / 0.11 | 3.61 | 4.20 |
+| llama-3b b16 s2048 prefill fp16 | TP2xPP1 | 2 | 3609.2 | n/a | 9.0790 | 0.36 | n/a | 4.00 | 4.27 |
+| llama-3b b64 s512 prefill fp16 | single-GPU HF | 1 | 1679.7 | 1.00 | 19.5078 | 0.00 | n/a | 6.43 | 12.88 |
+| llama-3b b64 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 4109.2 | 1.22 | 7.9744 | 0.05 | 0.08 / 0.11 | 3.61 | 4.20 |
+| llama-3b b64 s512 prefill fp16 | TP2xPP1 | 2 | 3708.6 | 1.10 | 8.8357 | 0.37 | n/a | 4.00 | 4.28 |
+plots written to /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/plots
+plots written to /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/plots
+wrote /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/report_draft.md
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 4 --seq 512 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 64 --seq 512 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 16 --seq 128 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --preset llama-3b --impl hf --batch 16 --seq 2048 --new-tokens 0 --dtype fp16 --label scaling --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 16 --seq 512 --new-tokens 0 --scatter both --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 16 --seq 512 --new-tokens 32 --scatter both --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 --pp 2 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 4 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 16 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 64 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 16 --seq 128 512 2048 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 2 --pp 1 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 4 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 16 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 64 --seq 512 --new-tokens 0 --label scaling
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-3b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 16 --seq 128 512 2048 --new-tokens 0 --label scaling
++ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 bench/comm_microbench.py --label all2 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/comm.jsonl
++ /usr/bin/python3 bench/analyze.py /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/plots
++ /usr/bin/python3 bench/analyze_comm.py /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/comm.jsonl --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/plots
++ /usr/bin/python3 bench/make_report.py --raw /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/raw.jsonl --comm /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/comm.jsonl --plots /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/plots --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/scaling/report_draft.md
+
+$ /usr/bin/python3 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_all.py --gpus 2 --arch llama --dtype fp16 --batch 16 --seq 512 --new-tokens 32 --micro 1 2 4 8 --batch-sweep 1 4 16 64 --seq-sweep 128 512 2048 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise --preset llama-8b --skip env tests libs baseline comm
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 296, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 129, in main
+[rank0]:     model = Stage(cfg, ctx, split=split, dtype=dtype).eval()
+[rank0]:             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/models/llama_parallel.py", line 175, in __init__
+[rank0]:     self.lm_head = ColumnParallelLinear(h, cfg.padded_vocab(ctx.tp), ctx, bias=False, gather_output=True, dtype=dtype)
+[rank0]:                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/tp/layers.py", line 27, in __init__
+[rank0]:     self.weight = nn.Parameter(torch.empty(self.out_per, in_f, dtype=dtype, device=dev), requires_grad=False)
+[rank0]:                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1002.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 346.75 MiB is free. Including non-PyTorch memory, this process has 14.22 GiB memory in use. Of the allocated memory 13.98 GiB is allocated by PyTorch, and 129.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank0]:[W1202 19:28:34.437920581 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E1202 19:28:35.272000 1539 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1547) of binary: /usr/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 994, in <module>
+    main()
+    ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+    ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_19:28:35
+  host      : a1d784f561bc
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1547)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+!! run failed (rc=1); continuing
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:[W1202 19:29:21.380385996 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 19:29:22.709218325 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 7.755998450799962, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1056.2147545497598, "comm_fraction_mean": 0.2510969467429832, "bubble_measured_idle_frac": 0.25164302814113637}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:31:29.969348486 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:31:29.063211372 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.808418472600079, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1410.3667011328362, "comm_fraction_mean": 0.1644905834523465, "bubble_measured_idle_frac": 0.16992018748897797}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:33:18.020794690 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:33:18.050036102 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.029878541799917, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1628.6675576600571, "comm_fraction_mean": 0.09428388581951688, "bubble_measured_idle_frac": 0.11836981197287005}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:35:00.269363650 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:35:01.625545928 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 4.98035536540001, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1644.8625447316927, "comm_fraction_mean": 0.052126810155344545, "bubble_measured_idle_frac": 0.09532582941116247}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:36:51.772980765 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 4.320326324400048, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1896.153064580741, "comm_fraction_mean": 0.27779271183884635, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+6 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 2 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 4 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 296, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py", line 129, in main
+[rank0]:     model = Stage(cfg, ctx, split=split, dtype=dtype).eval()
+[rank0]:             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/models/llama_parallel.py", line 175, in __init__
+[rank0]:     self.lm_head = ColumnParallelLinear(h, cfg.padded_vocab(ctx.tp), ctx, bias=False, gather_output=True, dtype=dtype)
+[rank0]:                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/kaggle/working/Multi-GPU-Parallel-Inference/tp/layers.py", line 27, in __init__
+[rank0]:     self.weight = nn.Parameter(torch.empty(self.out_per, in_f, dtype=dtype, device=dev), requires_grad=False)
+[rank0]:                                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1002.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 346.75 MiB is free. Including non-PyTorch memory, this process has 14.22 GiB memory in use. Of the allocated memory 13.98 GiB is allocated by PyTorch, and 129.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank0]:[W1202 19:37:29.253183931 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+E1202 19:37:30.079000 1778 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 1786) of binary: /usr/bin/python3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 994, in <module>
+    main()
+    ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+    ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_19:37:30
+  host      : a1d784f561bc
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1786)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+!! run failed (rc=1); continuing
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:38:15.495632329 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:38:16.160449871 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 12.067305472999942, "ttft_s": 7.421531389000165, "tpot_s": 0.14986368012902507, "tokens_per_s": 42.428693062057405, "comm_fraction_mean": 0.5001408923092302, "bubble_measured_idle_frac": 0.24276122504470768}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:[W1202 19:41:31.692517066 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 19:41:31.713706951 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 10.9726947526, "ttft_s": 5.4226374835000115, "tpot_s": 0.17903410545483836, "tokens_per_s": 46.66128162169832, "comm_fraction_mean": 0.33556635028424886, "bubble_measured_idle_frac": 0.15820341509599262}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:[W1202 19:44:29.188418508 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 19:44:29.246145886 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 12.518446906000008, "ttft_s": 4.900226751499758, "tpot_s": 0.24574903724194355, "tokens_per_s": 40.899642251516184, "comm_fraction_mean": 0.20997359183735287, "bubble_measured_idle_frac": 0.08806820212084357}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:[W1202 19:47:45.628883035 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 19:47:45.784294549 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 17.32360349219989, "ttft_s": 4.905754067999851, "tpot_s": 0.4005757878774206, "tokens_per_s": 29.555051882279148, "comm_fraction_mean": 0.1422324930115883, "bubble_measured_idle_frac": 0.05008411007459764}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 19:52:10.852412833 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 7.271169695800109, "ttft_s": 4.175233083999956, "tpot_s": 0.09986892296129525, "tokens_per_s": 70.41508057441372, "comm_fraction_mean": 0.20182410893156472, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+6 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 2 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 4 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 1 --batch 16 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:53:56.549910468 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:53:57.305249497 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.4117051369999899, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1243.6084808920239, "comm_fraction_mean": 0.24424001978059812, "bubble_measured_idle_frac": 0.24354213571755326}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:54:50.678753379 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:54:50.358173998 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 1.2062628999999105, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1697.8056773528822, "comm_fraction_mean": 0.09493870986382508, "bubble_measured_idle_frac": 0.1039294097514557}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 4 --batch 4 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:55:52.749591916 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:55:52.004054968 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.338963769999919, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1534.3801443327877, "comm_fraction_mean": 0.052212144838015076, "bubble_measured_idle_frac": 0.09108964996107344}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 19:57:35.000495567 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 19:57:35.209147630 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 17.2062910128001, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1904.419725065863, "comm_fraction_mean": 0.054365720898632404, "bubble_measured_idle_frac": 0.07945497329901374}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 64 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:[W1202 20:01:30.101812358 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1202 20:01:30.408272463 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 1.297495144399727, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1578.4259454377277, "comm_fraction_mean": 0.0519372916597492, "bubble_measured_idle_frac": 0.11189041754353085}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 20:02:33.120921170 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 20:02:33.312588087 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 5.339674586199908, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1534.1758880160542, "comm_fraction_mean": 0.05196039638984309, "bubble_measured_idle_frac": 0.08856077850820973}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank1]:[W1202 20:04:17.829380612 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1202 20:04:17.076546645 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 17.887323803200342, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1831.9118254088548, "comm_fraction_mean": 0.05399233877920992, "bubble_measured_idle_frac": 0.07590355568969276}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+3 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 1 --pp 2 --micro-batches 8 --batch 16 --seq 2048 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:08:22.106222804 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.2533602493998842, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2020.8379223368177, "comm_fraction_mean": 0.2883176490393575, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:09:16.774441213 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 1.063266496199867, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1926.1398786847772, "comm_fraction_mean": 0.300537870032592, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 4 --batch 4 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:10:23.617237604 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 5.16626568039992, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1585.6714514468908, "comm_fraction_mean": 0.29913388662675433, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:12:20.834035248 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 16.21892396580006, "ttft_s": null, "tpot_s": null, "tokens_per_s": 2020.355978552958, "comm_fraction_mean": 0.2929954118518011, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 8 --batch 64 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:15:07.080478232 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 1.2332445040001403, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1660.6601475677585, "comm_fraction_mean": 0.26823515149575966, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:16:15.966819660 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 5.127190406799855, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1597.7561490861526, "comm_fraction_mean": 0.29329389355701174, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1202 20:18:14.563764509 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 17.288974314000008, "ttft_s": null, "tpot_s": null, "tokens_per_s": 1895.3119719465149, "comm_fraction_mean": 0.2891001533376334, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+3 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-8b --tp 2 --pp 1 --micro-batches 8 --batch 16 --seq 2048 --new-tokens 0 --dtype fp16 --iters 5 --label premise --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --arch llama
+| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |
+|---|---|---|---|---|---|---|---|---|---|
+| llama-8b b1 s512 prefill fp16 | TP1xPP2 m=1 | 2 | 1243.6 | n/a | 0.4117 | 0.24 | 0.24 / 0.50 | 8.03 | 8.12 |
+| llama-8b b1 s512 prefill fp16 | TP2xPP1 | 2 | 2020.8 | n/a | 0.2534 | 0.29 | n/a | 8.56 | 8.61 |
+| llama-8b b4 s512 prefill fp16 | TP1xPP2 m=4 | 2 | 1697.8 | n/a | 1.2063 | 0.09 | 0.10 / 0.20 | 8.03 | 8.13 |
+| llama-8b b4 s512 prefill fp16 | TP2xPP1 | 2 | 1926.1 | n/a | 1.0633 | 0.30 | n/a | 8.56 | 8.61 |
+| llama-8b b16 s128 prefill fp16 | TP1xPP2 m=8 | 2 | 1578.4 | n/a | 1.2975 | 0.05 | 0.11 / 0.11 | 8.03 | 8.09 |
+| llama-8b b16 s128 prefill fp16 | TP2xPP1 | 2 | 1660.7 | n/a | 1.2332 | 0.27 | n/a | 8.56 | 8.59 |
+| llama-8b b16 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 1644.9 | n/a | 4.9804 | 0.05 | 0.10 / 0.11 | 8.03 | 8.25 |
+| llama-8b b16 s512 prefill fp16 | TP2xPP1 | 2 | 1896.2 | n/a | 4.3203 | 0.28 | n/a | 8.56 | 9.32 |
+| llama-8b b16 s512 32 new tokens fp16 | TP1xPP2 m=2 | 2 | 46.7 | n/a | 10.9727 | 0.34 | 0.16 / 0.33 | 8.03 | 9.23 |
+| llama-8b b16 s512 32 new tokens fp16 | TP2xPP1 | 2 | 70.4 | n/a | 7.2712 | 0.20 | n/a | 8.56 | 9.86 |
+| llama-8b b16 s2048 prefill fp16 | TP1xPP2 m=8 | 2 | 1831.9 | n/a | 17.8873 | 0.05 | 0.08 / 0.11 | 8.03 | 8.90 |
+| llama-8b b16 s2048 prefill fp16 | TP2xPP1 | 2 | 1895.3 | n/a | 17.2890 | 0.29 | n/a | 8.56 | 8.95 |
+| llama-8b b64 s512 prefill fp16 | TP1xPP2 m=8 | 2 | 1904.4 | n/a | 17.2063 | 0.05 | 0.08 / 0.11 | 8.03 | 8.89 |
+| llama-8b b64 s512 prefill fp16 | TP2xPP1 | 2 | 2020.4 | n/a | 16.2189 | 0.29 | n/a | 8.56 | 8.96 |
+plots written to /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/plots
+Traceback (most recent call last):
+  File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/analyze_comm.py", line 50, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/Multi-GPU-Parallel-Inference/bench/analyze_comm.py", line 21, in main
+    with open(p) as f:
+         ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/comm.jsonl'
+!! failed (rc=1), continuing
+wrote /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/report_draft.md
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 16 --seq 512 --new-tokens 0 --scatter both --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 8 --batch 16 --seq 512 --new-tokens 32 --scatter both --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 --pp 2 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 4 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 16 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 64 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 1 --pp 2 --micro 8 --batch 16 --seq 128 512 2048 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 2 --pp 1 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 4 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 16 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 64 --seq 512 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --preset llama-8b --dtype fp16 --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --tp 2 --pp 1 --micro 8 --batch 16 --seq 128 512 2048 --new-tokens 0 --label premise
++ /usr/bin/python3 bench/analyze.py /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/plots
++ /usr/bin/python3 bench/analyze_comm.py /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/comm.jsonl --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/plots
++ /usr/bin/python3 bench/make_report.py --raw /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/raw.jsonl --comm /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/comm.jsonl --plots /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/plots --out /kaggle/working/Multi-GPU-Parallel-Inference/results/autopilot/premise/report_draft.md
