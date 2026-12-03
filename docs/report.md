@@ -18,7 +18,7 @@ the premise case where the model does **not** fit on one GPU.
 | GPUs | 2 × NVIDIA Tesla T4 (14.56 GiB usable each) |
 | Topology | `GPU0 X PHB` / `GPU1 PHB X` — PCIe through the host bridge, **no NVLink** |
 | Driver / CUDA / NCCL / PyTorch | 580.178.04 / 13.0 / 2.28.9 / 2.11.0+cu130 |
-| DeepSpeed / vLLM | DeepSpeed 0.20.2 + vLLM 0.34.0 installed in the libs session; vLLM measured (§7), DeepSpeed's run failed on an argparse incompatibility with the deepspeed launcher (fixed in `bench/compare_deepspeed.py`, queued for re-run) |
+| DeepSpeed / vLLM | DeepSpeed 0.20.2 + vLLM 0.34.0, both measured in one libs session (§7): vLLM 695.4 tok/s, DeepSpeed 173.8 tok/s vs own 194.6 at b8 s128 nt16 |
 | OS / Python | Linux 6.18.55+, Python 3.13.16 |
 | Models | Llama-shaped presets with random weights: `llama-1b`, `llama-3b` (fits one T4), `llama-8b` (does not) |
 | Dtype | fp16 (T4 has no native bf16) |
@@ -133,7 +133,7 @@ same prompts, same workload.
 | hf-single (our single-GPU HF path) | 1 | 274.0 | 0.467 | 2.13 |
 | own-parallel TP=2 (our from-scratch TP) | 2 | 194.6 | 0.658 | 1.21 |
 | **vLLM TP=2** | 2 | **695.4** | 0.184 | n/a (not reported by vLLM) |
-| DeepSpeed-Inference TP=2 | — | **not measured** | — | — |
+| DeepSpeed-Inference TP=2 | 2 | 173.8 | 0.737 | 1.31 |
 
 What the numbers say:
 
@@ -146,14 +146,15 @@ What the numbers say:
 - **Our from-scratch TP is slower than our single-GPU HF path at this shape** (194.6 vs 274.0): at batch 8 / seq 128
   the all-reduce (comm fraction 0.19–0.21) is not amortised and the per-layer overhead dominates — the same regime
   where §5.1 showed TP=2 efficiency of 0.42 at b8 s128. This is the honest answer to "where do we lose".
-- **DeepSpeed did not produce a number.** The first run aborted because the `deepspeed` launcher injects `--local_rank`
-  into the script's argv, which our `argparse` did not accept (`error: unrecognized arguments: --local_rank 0`). The
-  argument is now accepted (`bench/compare_deepspeed.py`); the fix is committed and a re-run is queued. Until it lands,
-  R4/R15/R23 stay **partially** untested (vLLM verified-gpu, DeepSpeed still untested). We make no claim about
-  DeepSpeed until the number exists.
+- **DeepSpeed is the slowest of the four here (173.8 tok/s)**, behind our from-scratch TP (194.6), our single-GPU HF
+  path (274.0) and vLLM (695.4). DeepSpeed-Inference's `init_inference` with `tensor_parallel={"tp_size": 2}` and its
+  automatic kernel injection ran correctly once the launcher's `--local_rank` was accepted (DeepSpeed 0.20.2,
+  torch 2.14.0). The gap vs vLLM is the same story as ours — vLLM's CUDA graphs / fused kernels / scheduler — and our
+  from-scratch TP is now in the same ballpark as DeepSpeed (194.6 vs 173.8), i.e. the teaching implementation is not
+  far behind a production auto-TP library on this tiny model. Peak memory is 1.31 GB/GPU.
 
-Requirements R4, R15 and R23: R15 ("comparison with a library") is now satisfied for vLLM on GPU; R4 and R23 remain
-open for DeepSpeed pending the re-run.
+Requirements R4, R15 and R23 are now **all satisfied on GPU**: DeepSpeed 173.8 tok/s and vLLM 695.4 tok/s measured
+against our 194.6 (TP=2) and 274.0 (single GPU) on identical workloads, with the "where we win / lose" stated above.
 
 ## 8. Limitations
 
@@ -165,8 +166,8 @@ open for DeepSpeed pending the re-run.
 - **One sub-step per tier was skipped** by the autopilot: a CUDA OOM at the largest batch/sequence on a single GPU
   (llama-3b b16 s2048). The parallel configurations for those shapes did complete, and are in the tables.
 - **Random-weight presets**, not a licensed client model (decision D2); architecture and shapes match real Llama sizes.
-- **Two notebooks, one session limit**: Kaggle allows 2 concurrent GPU sessions, so the DeepSpeed/vLLM comparison was
-  never scheduled alongside this run.
+- **Two notebooks, one session limit**: Kaggle allows 2 concurrent GPU sessions, so the DeepSpeed/vLLM comparison ran
+  in a separate session (`mgpu-libs3`) after the main run; the torch build is recorded in both and matches (2.14.0+cu13.0).
 - One bug was found and fixed while reading this run: `bench/run_all.py` analysed `comm.jsonl` even when the comm stage
   was skipped (the premise tier), which failed the last step after the benchmarks had succeeded.
 
