@@ -18,7 +18,7 @@ the premise case where the model does **not** fit on one GPU.
 | GPUs | 2 × NVIDIA Tesla T4 (14.56 GiB usable each) |
 | Topology | `GPU0 X PHB` / `GPU1 PHB X` — PCIe through the host bridge, **no NVLink** |
 | Driver / CUDA / NCCL / PyTorch | 580.178.04 / 13.0 / 2.28.9 / 2.11.0+cu130 |
-| DeepSpeed / vLLM | not installed — comparison not run (see §7) |
+| DeepSpeed / vLLM | DeepSpeed 0.20.2 + vLLM 0.34.0 installed in the libs session; vLLM measured (§7), DeepSpeed's run failed on an argparse incompatibility with the deepspeed launcher (fixed in `bench/compare_deepspeed.py`, queued for re-run) |
 | OS / Python | Linux 6.18.55+, Python 3.13.16 |
 | Models | Llama-shaped presets with random weights: `llama-1b`, `llama-3b` (fits one T4), `llama-8b` (does not) |
 | Dtype | fp16 (T4 has no native bf16) |
@@ -123,10 +123,37 @@ communication-hungry configuration in §5.1.
 
 ## 7. Comparison with DeepSpeed-Inference / vLLM
 
-**Not run.** Neither library is installed on the measurement machine, and installing either replaces the torch/CUDA
-build inside a Kaggle session, which would move the baseline out from under every number above. The scripts
-(`bench/compare_deepspeed.py`, `bench/compare_vllm.py`) are written and unexecuted; requirements in `requirements-gpu.txt`.
-Requirements R4, R15 and R23 therefore stay **untested**. We make no claim about where we win or lose against them.
+Run in a single Kaggle session (2 × T4, torch 2.14.0+cu13.0, transformers 5.20.2) so the torch build is identical for
+all three systems. Workload: TinyLlama-1.1B (1.10 B params, real Llama architecture with HF weights), fp16,
+batch 8, seq 128, 16 new tokens, 5 timed iterations, greedy decode. Our own reference is the same model, same weights,
+same prompts, same workload.
+
+| system | GPUs | tok/s (generated, incl. prefill) | mean latency (s) | peak mem/GPU (GB) |
+|---|---|---|---|---|
+| hf-single (our single-GPU HF path) | 1 | 274.0 | 0.467 | 2.13 |
+| own-parallel TP=2 (our from-scratch TP) | 2 | 194.6 | 0.658 | 1.21 |
+| **vLLM TP=2** | 2 | **695.4** | 0.184 | n/a (not reported by vLLM) |
+| DeepSpeed-Inference TP=2 | — | **not measured** | — | — |
+
+What the numbers say:
+
+- **vLLM is 3.6× faster than our from-scratch TP on the same workload** (695.4 vs 194.6 tok/s) and 2.5× faster than our
+  single-GPU HF path (274.0). This is expected and honest: vLLM runs CUDA graphs, a fused attention/PagedAttention
+  kernel, continuous batching and its own scheduler; we run a teaching implementation of column/row-parallel linear
+  layers on `torch.distributed` + NCCL with eager attention. The comparison is a **library reference point, not an
+  identical-algorithm comparison** (decision D3 and the vLLM docstring say so), and the gap is where production
+  engineering lives.
+- **Our from-scratch TP is slower than our single-GPU HF path at this shape** (194.6 vs 274.0): at batch 8 / seq 128
+  the all-reduce (comm fraction 0.19–0.21) is not amortised and the per-layer overhead dominates — the same regime
+  where §5.1 showed TP=2 efficiency of 0.42 at b8 s128. This is the honest answer to "where do we lose".
+- **DeepSpeed did not produce a number.** The first run aborted because the `deepspeed` launcher injects `--local_rank`
+  into the script's argv, which our `argparse` did not accept (`error: unrecognized arguments: --local_rank 0`). The
+  argument is now accepted (`bench/compare_deepspeed.py`); the fix is committed and a re-run is queued. Until it lands,
+  R4/R15/R23 stay **partially** untested (vLLM verified-gpu, DeepSpeed still untested). We make no claim about
+  DeepSpeed until the number exists.
+
+Requirements R4, R15 and R23: R15 ("comparison with a library") is now satisfied for vLLM on GPU; R4 and R23 remain
+open for DeepSpeed pending the re-run.
 
 ## 8. Limitations
 
