@@ -207,7 +207,7 @@ export function doneChecklist(rows, comm) {
     item('gpu', 'Results come from real GPUs', gpu ? 'met' : 'missing',
       gpu ? 'CUDA GPUs recorded in the environment.' : 'No CUDA GPU in the loaded environments (CPU/gloo or no data): validates the pipeline, not performance.'),
     item('match', 'Outputs match single-GPU results', 'manual',
-      'Not derivable from benchmark records. Evidence: pytest equivalence tests (CPU/gloo passed; GPU/NCCL tests not yet run).'),
+      'Not derivable from benchmark records. Evidence: pytest equivalence tests (CPU/gloo passed, and GPU/NCCL passed on 2 GPUs: 4 passed, 6 skipped for 4-GPU cases; see docs/report.md §4).'),
     mk('baseline', 'Single-GPU baseline measured', has((r) => BASELINE_SYSTEMS.includes(r.system)), 'Needed to compute scaling efficiency (PDF: "Single GPU, if the model fits").'),
     mk('tp', 'Scaling curve: tensor parallel (TP > 1)', own.some((r) => r.config.tp > 1 && r.config.pp === 1)),
     mk('pp', 'Scaling curve: pipeline parallel (PP > 1)', own.some((r) => r.config.pp > 1 && r.config.tp === 1)),
