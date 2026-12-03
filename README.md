@@ -35,6 +35,9 @@ Before renting GPUs: `python bench/plan.py --help` (or the dashboard's "Will it 
 ## Day one with GPUs
 `docs/gpu_day.md`: `launchers/setup_gpu_machine.sh` → dashboard Readiness tab → GPU tests → programme → report.
 
+## NVIDIA Lab (three-hour slot)
+Give the group [`docs/nvidia_lab_quickstart.md`](docs/nvidia_lab_quickstart.md): connection preflight, GPU/NCCL checks, compact two- or four-GPU run, and result handoff.
+
 ## On the GPU machine
 `python bench/run_all.py --gpus N ...` runs the whole experiment programme; details in `docs/runbook.md`.
 
