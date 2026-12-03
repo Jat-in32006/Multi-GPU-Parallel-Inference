@@ -16,6 +16,13 @@ def results_dir() -> Path:
     return Path(os.environ.get("MGPU_RESULTS_DIR", ROOT / "results")).resolve()
 
 
+def lab_results_dir() -> Path:
+    """Return the isolated result directory for the current NVIDIA Lab run."""
+    path = results_dir() / "nvidia_lab"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def safe_path(name: str) -> Optional[Path]:
     """Return the resolved path for a result file name, or None if the name is not acceptable."""
     if not name.endswith(".jsonl") or name.startswith("/") or "\\" in name:
@@ -58,10 +65,24 @@ def read_text(name: str) -> Optional[str]:
     return p.read_text()
 
 
-def records() -> dict:
-    """All benchmark and microbenchmark records from every result file (bad lines are skipped and counted)."""
+def _in_source(name: str, source: str) -> bool:
+    parts = Path(name).parts
+    if source == "all":
+        return True
+    if source == "nvidia_lab":
+        return bool(parts) and parts[0] == "nvidia_lab"
+    if source == "kaggle":
+        # These folders contain the repository's saved Kaggle GPU sessions.
+        return bool(parts) and parts[0] in {"full", "autopilot", "libs"}
+    raise ValueError(f"unknown result source: {source}")
+
+
+def records(source: str = "all") -> dict:
+    """Read benchmark records from one collection (or all, for backward compatibility)."""
     bench, comm, skipped = [], [], 0
     for f in list_files():
+        if not _in_source(f["name"], source):
+            continue
         text = read_text(f["name"])
         if text is None:
             continue
@@ -82,3 +103,16 @@ def records() -> dict:
             else:
                 skipped += 1
     return {"bench": bench, "comm": comm, "skipped": skipped}
+
+
+def record_sources() -> dict:
+    """Counts and file names for the separately browsable result collections."""
+    summary = {}
+    for source in ("kaggle", "nvidia_lab"):
+        data = records(source)
+        prefix = "nvidia_lab/" if source == "nvidia_lab" else None
+        names = [f["name"] for f in list_files()
+                 if _in_source(f["name"], source)
+                 and (prefix is None or f["name"].startswith(prefix))]
+        summary[source] = {"bench": len(data["bench"]), "comm": len(data["comm"]), "files": names}
+    return summary

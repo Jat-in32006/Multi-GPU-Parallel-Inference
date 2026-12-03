@@ -21,14 +21,14 @@ export default function Loader({ onLoad, onClear, counts, notify }) {
         else problems.push(`${f.name}: record skipped (not a benchmark or comm-microbench record)`);
       }
     }
-    onLoad({ rows, comm });
+    onLoad({ rows, comm, origin: 'files' });
     notify?.(`Loaded ${rows.length} benchmark and ${comm.length} microbenchmark records`, rows.length || comm.length ? 'ok' : 'warn');
     setMsg(`Loaded ${rows.length} benchmark and ${comm.length} microbenchmark records from ${files.length} file(s).` + (problems.length ? ` ${problems.length} problem(s): ${problems.slice(0, 3).join('; ')}` : ''));
   }
 
   function loadSample() {
     const { rows, comm } = loadBundledSample();
-    onLoad({ rows, comm });
+    onLoad({ rows, comm, origin: 'sample' });
     notify?.('Loaded the bundled CPU sample (not GPU performance)', 'warn');
     setMsg(`Loaded the bundled CPU/gloo sample: ${rows.length} benchmark + ${comm.length} microbenchmark records (real runs of a tiny model on CPU, not GPU performance).`);
   }

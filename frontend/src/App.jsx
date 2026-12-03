@@ -23,6 +23,10 @@ import { loadBundledSample } from './lib/sample.js';
 const TABS = ['Results', 'Interconnect', 'Definition of done', 'Report', 'Autopilot', 'Readiness', 'Runs', 'Plan'];
 const SERVER_ONLY = ['Autopilot', 'Readiness', 'Runs'];
 const SLUGS = { results: 'Results', interconnect: 'Interconnect', done: 'Definition of done', report: 'Report', autopilot: 'Autopilot', readiness: 'Readiness', runs: 'Runs', plan: 'Plan' };
+const RESULT_SOURCES = [
+  { id: 'nvidia_lab', title: 'NVIDIA Lab · new run', detail: 'Saved under results/nvidia_lab/' },
+  { id: 'kaggle', title: 'Kaggle · existing results', detail: 'Saved under results/full, autopilot, and libs' },
+];
 const IDLE = { state: 'idle', stages: [], message: '' };
 
 // `initial` lets tests render the app with data and without fetching.
@@ -33,6 +37,9 @@ export default function App({ initial }) {
   const start = initial || (wantSample ? loadBundledSample() : null);
   const [rows, setRows] = useState(start?.rows || []);
   const [comm, setComm] = useState(start?.comm || []);
+  const [resultSource, setResultSource] = useState('kaggle');
+  const [sourceCounts, setSourceCounts] = useState(null);
+  const [viewOrigin, setViewOrigin] = useState(start ? (wantSample ? 'sample' : 'provided') : 'empty');
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem('mgpu-theme') || 'auto'; } catch { return 'auto'; } });
   useEffect(() => {
     const root = document.documentElement;
@@ -55,13 +62,24 @@ export default function App({ initial }) {
   }, []);
 
   // mode: 'manual' (replace + toast), 'auto' (only fill an empty dashboard), 'live' (replace silently while a run is producing results)
-  const fromServer = useCallback(async (mode = 'manual') => {
+  const fromServer = useCallback(async (mode = 'manual', source = 'kaggle') => {
     try {
-      const r = await api.records();
-      if (mode === 'auto') { setRows((p) => (p.length ? p : r.bench)); setComm((p) => (p.length ? p : r.comm)); return; }
+      const [r, counts] = await Promise.all([api.records(source), api.recordSources()]);
+      setSourceCounts(counts);
+      if (mode === 'auto') {
+        setRows((p) => (p.length ? p : r.bench));
+        setComm((p) => (p.length ? p : r.comm));
+        setViewOrigin((p) => (p === 'empty' ? 'server' : p));
+        return;
+      }
       if (mode === 'live' && !r.bench.length && !r.comm.length) return;
+      setResultSource(source);
+      setViewOrigin('server');
       setRows(r.bench); setComm(r.comm);
-      if (mode === 'manual') notify(`Loaded ${r.bench.length} benchmark and ${r.comm.length} microbenchmark records from the server`, r.bench.length ? 'ok' : 'warn');
+      if (mode === 'manual') {
+        const label = source === 'nvidia_lab' ? 'NVIDIA Lab' : 'Kaggle';
+        notify(`Loaded ${r.bench.length} benchmark and ${r.comm.length} microbenchmark records from ${label}`, r.bench.length ? 'ok' : 'warn');
+      }
     } catch (e) { if (mode === 'manual') notify(e.message, 'bad'); }
   }, [notify]);
 
@@ -70,7 +88,12 @@ export default function App({ initial }) {
       await api.health();
       setServer({ state: 'online' });
       setCaps(await api.capabilities());
-      fromServer('auto'); // no click needed: whatever the machine already measured appears
+      const sources = await api.recordSources();
+      setSourceCounts(sources);
+      const lab = sources.nvidia_lab || { bench: 0, comm: 0 };
+      const firstSource = lab.bench + lab.comm > 0 ? 'nvidia_lab' : 'kaggle';
+      setResultSource(firstSource);
+      fromServer('auto', firstSource); // prefer a new lab run when one exists; otherwise show the saved Kaggle baseline
     } catch (e) {
       setServer({ state: e.status === 401 ? 'locked' : 'offline' });
     }
@@ -91,12 +114,13 @@ export default function App({ initial }) {
     prevAp.current = ap.state;
     if (p === 'running' && ap.state !== 'running') {
       notify(ap.state === 'done' ? 'Autopilot finished: results are loaded' : `Autopilot ${ap.state}: ${ap.message}`, ap.state === 'done' ? 'ok' : 'bad');
-      fromServer('live');
+      setResultSource('nvidia_lab');
+      fromServer('live', 'nvidia_lab');
     }
   }, [ap.state, ap.message, notify, fromServer]);
   useEffect(() => { // results appear live while the programme runs
     if (ap.state !== 'running') return undefined;
-    const t = setInterval(() => fromServer('live'), 8000);
+    const t = setInterval(() => fromServer('live', 'nvidia_lab'), 8000);
     return () => clearInterval(t);
   }, [ap.state, fromServer]);
   const autoTabbed = useRef(!!urlTab || !!initial);
@@ -132,12 +156,36 @@ export default function App({ initial }) {
                 <button onClick={() => { setToken(tokenInput); connect(); }}>Unlock</button>
               </span>
             )}
-            {server.state === 'online' && <button className="secondary small" onClick={() => fromServer('manual')}>Load results from server</button>}
+            {server.state === 'online' && <button className="secondary small" onClick={() => fromServer('manual', resultSource)}>Refresh current collection</button>}
           </div>
         </div>
       </header>
 
-      <Loader notify={notify} counts={{ rows: rows.length, comm: comm.length }} onLoad={({ rows: r, comm: c }) => { setRows(r); setComm(c); }} onClear={() => { setRows([]); setComm([]); }} />
+      <Loader notify={notify} counts={{ rows: rows.length, comm: comm.length }} onLoad={({ rows: r, comm: c, origin }) => { setRows(r); setComm(c); setViewOrigin(origin || 'files'); }} onClear={() => { setRows([]); setComm([]); setViewOrigin('empty'); }} />
+
+      {server.state === 'online' && (
+        <section className="card result-sources" aria-label="Saved result collections">
+          <div className="source-heading">
+            <span className="label">Separate result collections</span>
+            <h2>Choose which results to view</h2>
+          </div>
+          <div className="source-options" role="group" aria-label="Result collection">
+            {RESULT_SOURCES.map(({ id, title, detail }) => {
+              const counts = sourceCounts?.[id] || { bench: 0, comm: 0 };
+              const selected = viewOrigin === 'server' && resultSource === id;
+              return (
+                <button key={id} type="button" className={`source-option small${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={() => fromServer('manual', id)}>
+                  <strong>{title}</strong>
+                  <span>{counts.bench} benchmark · {counts.comm} interconnect records</span>
+                  <span>{detail}</span>
+                </button>
+              );
+            })}
+          </div>
+          {viewOrigin !== 'server' && <p className="muted small">The current view contains {viewOrigin === 'sample' ? 'the bundled CPU sample' : viewOrigin === 'files' ? 'files loaded in this browser' : 'no selected server collection'}. Choose either saved collection above to view it separately.</p>}
+          <p className="muted small source-note">Switching collections replaces only the dashboard view. Kaggle files remain in place; new lab output is stored separately under <code>results/nvidia_lab/</code>.</p>
+        </section>
+      )}
 
       <nav role="tablist">
         {tabs.map((t) => (
@@ -168,7 +216,7 @@ export default function App({ initial }) {
         {tab === 'Report' && <Report rows={rows} comm={comm} />}
         {tab === 'Autopilot' && (server.state === 'online' && caps ? <Autopilot caps={caps} ap={ap} refresh={refreshAp} notify={notify} go={setTab} /> : needsServer('The autopilot'))}
         {tab === 'Readiness' && (server.state === 'online' ? <Readiness onGoRuns={() => setTab('Runs')} caps={caps} /> : needsServer('The readiness check'))}
-        {tab === 'Runs' && (server.state === 'online' && caps ? <Runs caps={caps} onFinished={() => fromServer('live')} /> : needsServer('Starting runs'))}
+        {tab === 'Runs' && (server.state === 'online' && caps ? <Runs caps={caps} onFinished={() => { setResultSource('nvidia_lab'); fromServer('live', 'nvidia_lab'); }} /> : needsServer('Starting runs'))}
         {tab === 'Plan' && <WeekTracker />}
       </div>
       <footer className="muted small">Nothing on this page is invented: charts and tables show only the records you load. Environment and topology come from the records themselves.</footer>

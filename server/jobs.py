@@ -10,7 +10,7 @@ import uuid
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from server.results import ROOT, results_dir
+from server.results import ROOT, lab_results_dir, results_dir
 from server.schemas import AutopilotRequest, JobRequest, ProgrammeRequest
 
 
@@ -102,7 +102,7 @@ class JobManager:
         if n > caps["max_procs"]:
             raise JobError(f"tp*pp={n} exceeds the {caps['max_procs']} process(es) this machine allows "
                            f"({'GPUs' if caps['cuda'] else 'CPU processes; set MGPU_MAX_CPU_PROCS to change'})")
-        cmd = self.build_cmd(req, caps["cuda"], results_dir() / "ui_runs.jsonl")
+        cmd = self.build_cmd(req, caps["cuda"], lab_results_dir() / "ui_runs.jsonl")
         return self._launch(req, cmd, "bench", None)
 
     @staticmethod
@@ -128,7 +128,7 @@ class JobManager:
                 raise JobError("no CUDA GPU on this machine: the programme can only be previewed (dry_run) here")
             if req.gpus > caps["max_procs"]:
                 raise JobError(f"gpus={req.gpus} exceeds the {caps['max_procs']} GPU(s) on this machine")
-        out_dir = results_dir() / f"{req.out_name}_{time.strftime('%Y%m%d-%H%M%S')}"
+        out_dir = lab_results_dir() / f"{req.out_name}_{time.strftime('%Y%m%d-%H%M%S')}"
         cmd = self.build_programme_cmd(req, out_dir)
         what = "preview of the experiment programme (dry run)" if req.dry_run else "experiment programme"
         stages = [s for s in ["env", "tests", "baseline", "sweep", "comm", "libs", "analyze"] if s not in req.skip]
@@ -137,7 +137,7 @@ class JobManager:
     def start_autopilot(self, req: AutopilotRequest, caps: dict) -> Job:
         if not (req.rehearsal or req.dry_run) and not caps["cuda"]:
             raise JobError("no CUDA GPU on this machine: run the autopilot on the GPU machine, or use rehearsal (CPU, tiny model) or a preview (dry run, optionally with an assumed machine)")
-        cmd = [sys.executable, str(ROOT / "bench" / "autopilot.py"), "--out", str(results_dir() / "autopilot"), "--max-gpus", str(req.max_gpus),
+        cmd = [sys.executable, str(ROOT / "bench" / "autopilot.py"), "--out", str(lab_results_dir() / "autopilot"), "--max-gpus", str(req.max_gpus),
                "--headroom", str(req.headroom), "--batch", str(req.batch), "--seq", str(req.seq), "--new-tokens", str(req.new_tokens)]
         for flag, on in (("--rehearsal", req.rehearsal), ("--dry-run", req.dry_run), ("--no-libs", req.no_libs), ("--resume", req.resume),
                          ("--continue-on-test-failure", req.continue_on_test_failure)):

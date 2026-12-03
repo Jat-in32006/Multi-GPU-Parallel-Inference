@@ -47,12 +47,15 @@ Use the bundled sample to see the layout: click "Load bundled CPU/gloo sample" o
 The sample (`frontend/src/data/sample/`, bundled into the app, works offline) holds REAL records from CPU/gloo runs of a tiny model
 (label `cpu-sample`). They are not GPU performance; the dashboard says so everywhere it matters.
 
+## Separate Kaggle and NVIDIA Lab results
+The Results page has separate **NVIDIA Lab** and **Kaggle** collections. Choosing a collection replaces only the current dashboard view; it does not combine records or modify files. Existing Kaggle results stay in `results/full/`, `results/autopilot/` and `results/libs/`. Save each new lab session under a unique `results/nvidia_lab/<timestamp>/` directory. The source switch lists benchmark and interconnect counts for each collection; refresh the selected collection after a run. If benchmarks ran on a remote lab machine, copy/download that session directory into this repository's `results/nvidia_lab/` before refreshing the local dashboard.
+
 ## Backend API (`server/app.py`)
-`GET /api/health, /api/capabilities, /api/env, /api/results, /api/results/{path}, /api/records, /api/readiness, /api/plan, /api/gpus` and `POST /api/jobs`,
+`GET /api/health, /api/capabilities, /api/env, /api/results, /api/results/{path}, /api/records?source=all|kaggle|nvidia_lab, /api/record-sources, /api/readiness, /api/plan, /api/gpus` and `POST /api/jobs`,
 `POST /api/jobs/programme`, `POST /api/jobs/gpu-tests`, `GET /api/jobs[/{id}?tail=N]`, `POST /api/jobs/{id}/cancel`. Interactive docs at `/docs`.
 - **Results access** is read-only, `*.jsonl` only, strict path segments, resolved path must stay inside `results/` (override `MGPU_RESULTS_DIR`).
 - **Jobs** run only `bench/run_bench.py`, `bench/run_all.py` or the GPU test file, with whitelisted, bounded arguments (no shell; values cannot start with `-`),
-  one at a time; the programme needs a CUDA GPU unless it is a dry run; output is appended to `results/ui_runs.jsonl`, logs in `results/.ui_logs/`. Process count is capped by the GPU count
+  one at a time; the programme needs a CUDA GPU unless it is a dry run; new benchmark job output is stored under `results/nvidia_lab/`, logs in `results/.ui_logs/`. Process count is capped by the GPU count
   (CPU/gloo fallback: `MGPU_MAX_CPU_PROCS`, default 4).
 - **Security**: binds to localhost by default. `launchers/serve.sh` refuses a non-local bind unless `MGPU_TOKEN` is set; with a token every
   `/api` call needs header `X-Token` (the UI asks for it). Because the job endpoint starts processes, do not expose it to untrusted networks.

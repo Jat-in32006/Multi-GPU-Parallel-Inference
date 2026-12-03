@@ -61,6 +61,19 @@ h2 .muted { font-family: var(--font-sans); font-size: .8rem; letter-spacing: 0; 
 
 .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; } .between { justify-content: space-between; }
 
+/* Keep historical and current lab measurements as separate dashboard collections. */
+.result-sources { padding-top: 1.15rem; }
+.source-heading { gap: 1rem; align-items: flex-start; }
+.source-heading h2 { margin-top: .2rem; font-size: 1.15rem; }
+.source-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: .9rem 0 .4rem; }
+.source-option { height: auto; min-height: 4.7rem; padding: .7rem 1rem; border-radius: var(--radius); align-items: flex-start; flex-direction: column; gap: .25rem; text-align: left; line-height: 1.35; white-space: normal; }
+.source-option strong { font-family: var(--font-sans); font-size: .92rem; font-weight: 600; }
+.source-option span { font-family: var(--font-mono); font-size: .68rem; font-weight: 400; color: var(--steel); }
+.source-option.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.source-option.selected span { color: #fff; }
+.source-note { margin-bottom: 0; }
+@media (max-width: 620px) { .source-heading { flex-direction: column; } .source-options { grid-template-columns: 1fr; } }
+
 /* buttons: pill with accent dot (primary), outlined (secondary), plain (ghost) */
 button {
   font: inherit; font-weight: 500; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; gap: .7rem;

@@ -86,8 +86,13 @@ def get_result(name: str):
 
 
 @api.get("/records")
-def get_records():
-    return results.records()
+def get_records(source: Literal["all", "kaggle", "nvidia_lab"] = "all"):
+    return results.records(source)
+
+
+@api.get("/record-sources")
+def get_record_sources():
+    return results.record_sources()
 
 
 @api.post("/jobs", status_code=202)
