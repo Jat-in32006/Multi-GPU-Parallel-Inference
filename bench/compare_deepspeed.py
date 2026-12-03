@@ -37,6 +37,8 @@ def main():
     p.add_argument("--iters", type=int, default=5)
     p.add_argument("--label", default="")
     p.add_argument("--out", default="results/raw.jsonl")
+    # the deepspeed launcher appends these; without them argparse aborts the whole comparison
+    p.add_argument("--local_rank", "--local-rank", dest="local_rank", type=int, default=None, help=argparse.SUPPRESS)
     a = p.parse_args()
 
     import deepspeed

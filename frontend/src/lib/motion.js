@@ -30,7 +30,8 @@ export function useCountUp(target, { duration = 900, decimals = 0, start = true 
   const from = useRef(typeof window === 'undefined' || prefersReducedMotion() ? target : 0);
   useEffect(() => {
     if (!start) return undefined;
-    if (prefersReducedMotion()) { setVal(target); from.current = target; return undefined; }
+    // A hidden tab throttles or stops requestAnimationFrame, which used to leave every counter showing a stale 0.
+    if (prefersReducedMotion() || (typeof document !== 'undefined' && document.hidden)) { setVal(target); from.current = target; return undefined; }
     let raf;
     const t0 = performance.now();
     const f0 = from.current;
@@ -40,7 +41,9 @@ export function useCountUp(target, { duration = 900, decimals = 0, start = true 
       if (t < 1) raf = requestAnimationFrame(tick); else from.current = target;
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // same reason, for a tab that becomes hidden mid-animation: land on the real number, never on 0
+    const safety = setTimeout(() => { setVal(target); from.current = target; }, duration + 120);
+    return () => { cancelAnimationFrame(raf); clearTimeout(safety); };
   }, [target, start, duration]);
   return Number(val.toFixed(decimals));
 }

@@ -59,6 +59,9 @@ def test_result_path_traversal_and_types_rejected(client, bad):
     assert c.get(f"/api/results/{bad}").status_code in (404, 400, 422)
 
 
+import sys as _sys
+
+@pytest.mark.skipif(_sys.platform == "win32", reason="creating symlinks requires privileges on Windows")
 def test_symlink_escape_rejected(client):
     c, d = client
     outside = d.parent / "outside.jsonl"

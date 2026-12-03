@@ -8,7 +8,7 @@ from models.config import PRESETS as GPT_PRESETS
 from models.llama_parallel import LLAMA_PRESETS
 
 LABEL = r"^([A-Za-z0-9][A-Za-z0-9 _.-]{0,39})?$"
-MODEL = r"^(\.?/)?[A-Za-z0-9][A-Za-z0-9._/\-]{0,200}$"  # name, ./relative or /absolute path; never starts with "-"
+MODEL = r"^(?:[A-Za-z]:[\\/])?(?:.?[/\\])?[A-Za-z0-9][A-Za-z0-9._/\\-]{0,200}$"  # name, ./relative, /absolute, or C:\absolute path; never starts with "-"
 
 
 def presets():

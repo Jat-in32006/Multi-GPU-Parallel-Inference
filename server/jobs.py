@@ -171,7 +171,13 @@ class JobManager:
         if job and job.status == "running" and job.proc:
             job.cancelled = True
             try:
-                os.killpg(job.proc.pid, signal.SIGTERM)  # whole torchrun process group
-            except ProcessLookupError:
+                if hasattr(os, "killpg"):
+                    os.killpg(job.proc.pid, signal.SIGTERM)  # whole torchrun process group
+                elif sys.platform == "win32":
+                    subprocess.run(["taskkill", "/PID", str(job.proc.pid), "/T", "/F"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    job.proc.terminate()
+            except (ProcessLookupError, OSError):
                 pass
         return job
