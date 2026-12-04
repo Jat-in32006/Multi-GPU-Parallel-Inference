@@ -211,14 +211,18 @@ export function doneChecklist(rows, comm) {
     mk('baseline', 'Single-GPU baseline measured', has((r) => BASELINE_SYSTEMS.includes(r.system)), 'Needed to compute scaling efficiency (PDF: "Single GPU, if the model fits").'),
     mk('tp', 'Scaling curve: tensor parallel (TP > 1)', own.some((r) => r.config.tp > 1 && r.config.pp === 1)),
     mk('pp', 'Scaling curve: pipeline parallel (PP > 1)', own.some((r) => r.config.pp > 1 && r.config.tp === 1)),
-    mk('tppp', 'TP × PP combinations', own.some((r) => r.config.tp > 1 && r.config.pp > 1)),
+    mk('tppp', 'TP × PP combinations', own.some((r) => r.config.tp > 1 && r.config.pp > 1),
+      own.some((r) => r.config.tp > 1 && r.config.pp > 1) ? ''
+        : 'Requires TP>1 and PP>1 together (e.g. TP2×PP2 on ≥ 4 GPUs). TP2×PP1 and TP1×PP2 are covered by the TP and PP curves above.'),
     mk('lib', 'Comparison with a library (DeepSpeed-Inference / vLLM)', has((r) => LIBRARY_SYSTEMS.includes(r.system))),
     mk('comm', 'Communication time fraction measured', own.some((r) => r.config.gpus > 1 && (r.metrics.comm_fraction_mean ?? 0) > 0)),
     mk('bubble', 'Pipeline bubble measured', own.some((r) => r.metrics.bubble_measured_idle_frac != null)),
     mk('mem', 'Memory per GPU recorded', has((r) => (r.metrics.weight_bytes_per_gpu || []).length > 0)),
     mk('interconnect', 'Interconnect analysis (microbenchmark on ≥ 2 link types + topology)',
       !!(comm.length && labels.size >= 2 && topologyText(rows)),
-      comm.length ? `${comm.length} microbenchmark run(s), ${labels.size} label(s); topology ${topologyText(rows) ? 'recorded' : 'not recorded'}.` : 'No microbenchmark loaded.'),
+      comm.length ? `${comm.length} microbenchmark run(s), ${labels.size} label(s); topology ${topologyText(rows) ? 'recorded' : 'not recorded'}.`
+        + (labels.size < 2 ? ' A second link type is needed: the 2 × T4 have no NVLink, so only PCIe/PHB could be measured.' : '')
+        : 'No microbenchmark loaded.'),
   ];
 }
 
