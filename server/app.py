@@ -121,7 +121,7 @@ def start_autopilot(req: AutopilotRequest):
 
 @api.get("/autopilot/status")
 def autopilot_status():
-    p = results.results_dir() / "autopilot" / "status.json"
+    p = results.lab_results_dir() / "autopilot" / "status.json"
     if not p.is_file():
         return {"state": "idle", "stages": [], "message": "The autopilot has not run on this machine yet."}
     import json

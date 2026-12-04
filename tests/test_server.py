@@ -115,7 +115,7 @@ def test_end_to_end_job_on_cpu_and_single_job_rule(client):
             break
         time.sleep(1)
     assert j["status"] == "done", j["log_tail"][-1500:]
-    recs = [json.loads(l) for l in (d / "ui_runs.jsonl").read_text().splitlines()]
+    recs = [json.loads(l) for l in (d / "nvidia_lab" / "ui_runs.jsonl").read_text().splitlines()]
     assert len(recs) == 1 and recs[0]["label"] == "e2e" and recs[0]["config"]["pp"] == 2
     assert recs[0]["env"]["cuda_available"] is False  # recorded honestly
     assert c.get("/api/records").json()["bench"][0]["label"] == "e2e"
