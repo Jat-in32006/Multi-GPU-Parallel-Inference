@@ -28,14 +28,13 @@ export default function handler(req, res) {
     return send(500, { detail: `snapshot unavailable: ${e.message}` });
   }
 
-  const seg = Array.isArray(req.query.path)
-    ? req.query.path
-    : String(req.query.path || '').split('/').filter(Boolean);
-  const route = '/' + seg.join('/');
+  // Vercel does not populate req.query.path for a catch-all Node function, so read the URL.
+  const url = new URL(String(req.url || '/'), 'http://localhost');
+  const route = url.pathname.replace(/^\/api/, '') || '/';
 
   if (req.method !== 'GET') return send(501, { detail: READ_ONLY });
 
-  const source = String(req.query.source || 'all');
+  const source = url.searchParams.get('source') || 'all';
   const pick = (id) => {
     if (id === 'all') {
       return {

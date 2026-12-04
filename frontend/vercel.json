@@ -5,6 +5,5 @@
   "outputDirectory": "dist",
   "functions": {
     "api/[...path].js": { "includeFiles": "api/_data/**" }
-  },
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  }
 }
