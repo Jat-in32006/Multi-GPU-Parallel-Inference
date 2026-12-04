@@ -19,6 +19,7 @@ import { doneChecklist, summarize, workloads } from './lib/analyze.js';
 import { needsAttention } from './lib/autopilot.js';
 import { useRevealAll } from './lib/motion.js';
 import { loadBundledSample } from './lib/sample.js';
+import { loadBundledResults, bundledCounts } from './lib/bundled.js';
 
 const TABS = ['Results', 'Interconnect', 'Definition of done', 'Report', 'Autopilot', 'Readiness', 'Runs', 'Plan'];
 const SERVER_ONLY = ['Autopilot', 'Readiness', 'Runs'];
@@ -34,12 +35,12 @@ export default function App({ initial }) {
   // `?sample` in the URL opens the bundled CPU/gloo sample directly (handy for demos and screenshots)
   const wantSample = !initial && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('sample');
   const urlTab = typeof window !== 'undefined' ? SLUGS[new URLSearchParams(window.location.search).get('tab')] : undefined;
-  const start = initial || (wantSample ? loadBundledSample() : null);
+  const start = initial || (wantSample ? loadBundledSample() : loadBundledResults('kaggle'));
   const [rows, setRows] = useState(start?.rows || []);
   const [comm, setComm] = useState(start?.comm || []);
   const [resultSource, setResultSource] = useState('kaggle');
   const [sourceCounts, setSourceCounts] = useState(null);
-  const [viewOrigin, setViewOrigin] = useState(start ? (wantSample ? 'sample' : 'provided') : 'empty');
+  const [viewOrigin, setViewOrigin] = useState(start ? (wantSample ? 'sample' : 'bundled') : 'empty');
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem('mgpu-theme') || 'auto'; } catch { return 'auto'; } });
   useEffect(() => {
     const root = document.documentElement;
@@ -92,12 +93,20 @@ export default function App({ initial }) {
       setSourceCounts(sources);
       const lab = sources.nvidia_lab || { bench: 0, comm: 0 };
       const firstSource = lab.bench + lab.comm > 0 ? 'nvidia_lab' : 'kaggle';
-      setResultSource(firstSource);
-      fromServer('auto', firstSource); // prefer a new lab run when one exists; otherwise show the saved Kaggle baseline
+      fromServer('auto', firstSource); // fills an empty dashboard; bundled results stay as the default otherwise
     } catch (e) {
       setServer({ state: e.status === 401 ? 'locked' : 'offline' });
     }
   }, [fromServer]);
+  const chooseSource = useCallback((id) => {
+    if (server.state === 'online') { fromServer('manual', id); return; }
+    const { rows: r, comm: c } = loadBundledResults(id);
+    setResultSource(id);
+    setViewOrigin('bundled');
+    setRows(r); setComm(c);
+    notify(`Showing bundled ${id === 'nvidia_lab' ? 'NVIDIA Lab' : 'Kaggle'} results: ${r.length} benchmark, ${c.length} interconnect`, r.length ? 'ok' : 'warn');
+  }, [server.state, fromServer, notify]);
+
   useEffect(() => { if (!initial) connect(); }, [initial, connect]);
 
   // follow the autopilot: fast while it runs, slow otherwise
@@ -130,6 +139,7 @@ export default function App({ initial }) {
     if (!rows.length) setTab('Autopilot');
   }, [ap.state, server.state, rows.length]);
 
+  const bundled = useMemo(() => bundledCounts(), []);
   const wls = useMemo(() => workloads(rows), [rows]);
   const active = wls.find((w) => w.key === wl)?.key || wls[0]?.key || '';
   const rowsW = useMemo(() => rows.filter((r) => `${[r.config.preset, r.config.batch, r.config.seq, r.config.new_tokens, r.config.dtype].join('|')}|${r.label || ''}` === active), [rows, active]);
@@ -163,18 +173,17 @@ export default function App({ initial }) {
 
       <Loader notify={notify} counts={{ rows: rows.length, comm: comm.length }} onLoad={({ rows: r, comm: c, origin }) => { setRows(r); setComm(c); setViewOrigin(origin || 'files'); }} onClear={() => { setRows([]); setComm([]); setViewOrigin('empty'); }} />
 
-      {server.state === 'online' && (
-        <section className="card result-sources" aria-label="Saved result collections">
+      <section className="card result-sources" aria-label="Saved result collections">
           <div className="source-heading">
             <span className="label">Separate result collections</span>
             <h2>Choose which results to view</h2>
           </div>
           <div className="source-options" role="group" aria-label="Result collection">
             {RESULT_SOURCES.map(({ id, title, detail }) => {
-              const counts = sourceCounts?.[id] || { bench: 0, comm: 0 };
-              const selected = viewOrigin === 'server' && resultSource === id;
+              const counts = sourceCounts?.[id] || bundled[id] || { bench: 0, comm: 0 };
+              const selected = (viewOrigin === 'server' || viewOrigin === 'bundled') && resultSource === id;
               return (
-                <button key={id} type="button" className={`source-option small${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={() => fromServer('manual', id)}>
+                <button key={id} type="button" className={`source-option small${selected ? ' selected' : ''}`} aria-pressed={selected} onClick={() => chooseSource(id)}>
                   <strong>{title}</strong>
                   <span>{counts.bench} benchmark · {counts.comm} interconnect records</span>
                   <span>{detail}</span>
@@ -182,10 +191,9 @@ export default function App({ initial }) {
               );
             })}
           </div>
-          {viewOrigin !== 'server' && <p className="muted small">The current view contains {viewOrigin === 'sample' ? 'the bundled CPU sample' : viewOrigin === 'files' ? 'files loaded in this browser' : 'no selected server collection'}. Choose either saved collection above to view it separately.</p>}
+          {viewOrigin !== 'server' && viewOrigin !== 'bundled' && <p className="muted small">The current view contains {viewOrigin === 'sample' ? 'the bundled CPU sample' : viewOrigin === 'files' ? 'files loaded in this browser' : 'no loaded results'}. Choose either saved collection above to view it separately.</p>}
           <p className="muted small source-note">Switching collections replaces only the dashboard view. Kaggle files remain in place; new lab output is stored separately under <code>results/nvidia_lab/</code>.</p>
         </section>
-      )}
 
       <nav role="tablist">
         {tabs.map((t) => (
