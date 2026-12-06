@@ -100,32 +100,41 @@ merges her text verbatim under her name) and does not touch `results/realmodel/*
 Acceptance: every new record produced by `bench/`, seeds and environment recorded by `common/envinfo.py`, and the numbers
 in the report regenerated from the files rather than typed from memory.
 
-### Ashwin V S — new measurements (GPU, ~12 h)
-His own Kaggle account and his own sessions, so the records are his: nothing is inherited from the earlier shared run.
+### Ashwin V S — optimisation experiments (GPU, ~7 h)
+He was in the measurement session and can change the code, so he owns the week-9 question: does the optimisation we already
+wrote actually pay off on this hardware? The real-model run belongs to Gauree now, so this lane is one experiment, and it
+is the one that needs code.
 
-**A1 (primary) Real-model scaling.** TinyLlama-1.1B real HF weights (`models/hf_loader.py`), TP2×PP1 and TP1×PP2 with
-m ∈ {1,2,4}, batch {1,8,16}, seq {128,512}, 32 new tokens → `results/realmodel/raw.jsonl` + `README.md` with provenance.
-- Report change: §5.4 "real weights vs random weights", saying where the two disagree and why (weight layout, real
-  attention shapes).
-
-**A2 (secondary) Optimisation experiment.** Same model and workload, four arms: baseline, `--pp-scatter`, tuned
+**O1 (primary) Optimisation arms.** Same model and workload as Gauree's real-model run (TinyLlama-1.1B, fp16, b8 s128,
+32 new tokens), four arms: baseline, `--pp-scatter`, tuned
 micro-batch count, and (only if justifiable) bucketed all-reduce or comm/compute overlap in `pp/pipeline.py` /
 `tp/layers.py`.
 - Output: `results/optim/raw.jsonl`, delta table (tok/s, comm fraction, peak memory per GPU).
 - Report change: §6.2 "what the optimisation bought, and what it did not". Negative results are reported as such.
 
-Files he owns: `results/realmodel/**`, `results/optim/**`, plus any code change made for A2. He does not edit
-`docs/report.md`, does not re-run `results/full/**` (that baseline is closed), and does not edit Pranav's variance
-harness.
+**O2 (secondary) Planner calibration.** From measured peak memory across `results/*/raw.jsonl`, compute the real
+activation/context overhead per shape; update the 25 % headroom default in `bench/plan.py`, pin the measured points in
+`tests/test_plan.py`, note the calibration in decision D11.
+
+Files he owns: `results/optim/**`, `bench/plan.py`, `tests/test_plan.py`, plus `pp/pipeline.py` / `tp/layers.py` behind a
+flag. He does not edit `docs/report.md`, does not re-run `results/full/**` (that baseline is closed), and does not touch
+`results/realmodel/**`, `results/variance/**` or `results/decode/**`.
 
 Acceptance: identical model/workload/seeds across arms; ≥ 3 repeats on the best 3 configurations; no speedup claimed
-without a baseline measured in the same session.
+without a baseline measured in the same session; no change to `bench/plan.py` behaviour without a test.
 
-### Gauree Hatkar — interconnect, planner, hardware ask (no GPU, ~7 h)
-She was in the measurement session, so she owns reading the numbers we already have — no new GPU time needed, which is
-why her lane cannot collide with the other two.
+### Gauree Hatkar — real-model scaling and interconnect (GPU + no GPU, ~10 h)
+She was in the measurement session, so she owns both reading the numbers we have and the one new measurement that needs no
+code changes: the same model with real weights, on her own Kaggle account.
 
-**G1 (primary) Interconnect analysis.** From `results/full/comm.jsonl` and `results/nvidia_lab/`:
+**R1 (primary, GPU) Real-model scaling.** TinyLlama-1.1B real HF weights (`models/hf_loader.py`), TP2×PP1 and TP1×PP2 with
+m ∈ {1,2,4}, batch {1,8,16}, seq {128,512}, 32 new tokens → `results/realmodel/raw.jsonl` + `README.md` naming the
+operator, the Kaggle account and the session.
+- This is a run, not a rewrite: copy `notebooks/gpu_run_2gpu.ipynb`, pass the §2.1 day-one check first, then the sweep.
+- Report change: §5.4 "real weights vs random weights", saying where the two disagree and why (weight layout, real
+  attention shapes). She writes that section; Pranav merges it.
+
+**G1 (secondary) Interconnect analysis.** From `results/full/comm.jsonl` and `results/nvidia_lab/`:
 - record link generation/width (`nvidia-smi --query-gpu=pcie.link.gen.current,pcie.link.width.current`) and put achieved
   vs theoretical bandwidth beside the measured 4.0 GB/s all-reduce / 9.6–10.0 GB/s P2P;
 - add the message-size roofline (62 µs latency floor vs the bandwidth asymptote) and say where each regime binds;
@@ -133,21 +142,17 @@ why her lane cannot collide with the other two.
   "projection, not measurement" in the report and the dashboard copy. No NVLink number without that label.
 - Output: `docs/interconnect-analysis.md` (her file) and a proposed §6 replacement text for Pranav to merge.
 
-**G2 (secondary) Planner calibration.** From measured peak memory across `results/*/raw.jsonl`, compute the real
-activation/context overhead per shape; update the 25 % headroom default in `bench/plan.py`, pin measured points in
-`tests/test_plan.py`, note the calibration in decision D11.
-
 **G3 (secondary) Hardware-gap note, closed as unavailable.** One page: which 6 tests skip, what TP2×PP2 and NVLink-vs-PCIe would add, exact
 commands (`pytest tests/test_gpu_nccl.py -q`, `python bench/run_all.py --gpus 4 ...`, `launchers/profile_nsys.sh 2 1`),
 estimated GPU-hours (≈ 3 h for the TP=4 grid, ≈ 1 h for the link pairs) — written as the limitation, not as a promise. The
 NVIDIA Lab slot was one-time and is gone, so unless the client supplies a 4-GPU or NVLink machine these stay `needs-gpu`
 for good; say so instead of planning runs we cannot do. Hand it to Pranav for the report and the client email.
 
-Files she owns: `docs/interconnect-analysis.md`, `bench/plan.py`, `tests/test_plan.py`. She proposes report text but does
-not commit to `docs/report.md`; she does not touch GPU result directories.
+Files she owns: `docs/interconnect-analysis.md`, `results/realmodel/**`. She proposes report text but does not commit to
+`docs/report.md`; she does not touch `results/optim/**`, `results/variance/**` or `results/decode/**`.
 
-Acceptance: every number traceable to a record; the projection labelled everywhere it appears; no change to
-`bench/plan.py` behaviour without a test.
+Acceptance: real-weight records exist with provenance; every number traceable to a record; the projection labelled
+everywhere it appears.
 
 ### Pranav Samal — delivery: report, CI, client loop (no GPU, ~9 h)
 He has already run the programme end to end, so he turns the records into the deliverable: CI, the final report, the client
@@ -181,30 +186,33 @@ Acceptance: CI green on `main`; no number in the report that is not in `results/
 
 | Day | Anushka | Ashwin | Gauree | Pranav |
 |---|---|---|---|---|
-| 0 | day-one check (§2.1) on a shared call with Ashwin | – | – | – |
-| 1 | V1 first repeat (3 configs) | A1 run 1 | G1 measurement + roofline | D1 CI, D4 doc fixes |
-| 2 | V1 repeats 2–3 | A1 run 2, A2 arm design | G2 headroom fit | D3 send questions, D2 abstract |
-| 3 | V2 decode sweep | A2 arms 1–2 | G3 limitation note | D2 related work |
-| 4 | V1/V2 numbers + section text | A2 arms 3–4 + repeats | G1 projection text | D2 merge V/A sections |
-| 5 | V3 demo recording | A2 analysis, §6.2 text | G2 tests | D2 final merge + PDF |
+| 0 | day-one check (§2.1) on a shared call with Ashwin | – | day-one check (§2.1) — her run comes later in the week | – |
+| 1 | V1 first repeat (3 configs) | O1 arm design + code flag | R1 run 1 | D1 CI, D4 doc fixes |
+| 2 | V1 repeats 2–3 | O1 baseline + pp-scatter | R1 run 2 | D3 send questions, D2 abstract |
+| 3 | V2 decode sweep | O1 arms 3–4 | R1 run 3 + §5.4 text | D2 related work |
+| 4 | V1/V2 numbers + section text | O1 repeats, O2 headroom fit | G1 projection text | D2 merge sections |
+| 5 | V3 demo recording | O1 analysis, §6.2 text | G3 limitation note | D2 final merge + PDF |
 
 Coordination rules
-- Kaggle gives **30 GPU-hours per week per account** and **9 h per session**: Anushka and Ashwin run on their own accounts,
-  so their quota is separate; keep each run under ~2 h and write to a distinct `--out` so a timeout costs one repeat.
+- Kaggle gives **30 GPU-hours per week per account** and **9 h per session**: Anushka, Ashwin and Gauree run on their own
+  accounts, so their quota is separate and nobody is queueing; keep each run under ~2 h and write to a distinct `--out` so a
+  timeout costs one repeat.
 - Every GPU result is merged as JSONL plus the session log and a `README.md` naming the operator; afterwards refresh the
   dashboard with `python scripts/bundle_results.py` then
   `cd frontend && vercel deploy --prod --yes --project mgpu-results-dashboard`.
-- One PR per item, titled with the item id and the owner (`V1 variance study — Anushka`), so credit is one `git log` away.
-- Cross-review: Pranav reviews Anushka's and Ashwin's PRs (he has run the pipeline before), Gauree reviews Pranav's report
-  PR, Anushka reviews Gauree's analysis PR. A reviewer's name goes in the PR, never in the artifact — reviewers are not authors.
+- One PR per item, titled with the item id and the owner (`R1 real-model scaling — Gauree`), so credit is one `git log`
+  away.
+- Cross-review: Pranav reviews Anushka's and Gauree's GPU PRs and Ashwin's optimisation PR (he has run the pipeline before),
+  Gauree reviews Pranav's report PR, Anushka reviews Gauree's analysis PR. A reviewer's name goes in the PR, never in the artifact — reviewers are not authors.
 - If something slips, reassign it **openly in this file** with the date. Silent takeover of another person's task is
   exactly what starts disputes, so it is not allowed.
 
 ## 4. What "finished" means for this hand-over
 
 - Anushka: variance, decode and demo records exist with provenance, CV replaces the n = 1 caveat, demo recorded.
-- Ashwin: real-weight and optimisation records exist, §5.4/§6.2 cite them.
-- Gauree: achieved-vs-theoretical interconnect numbers, calibrated planner, hardware limitation written.
+- Gauree: real-weight records exist and §5.4 cites them, plus achieved-vs-theoretical interconnect numbers and a labelled
+  projection.
+- Ashwin: optimisation records and a calibrated planner exist, §6.2 cites them.
 - Pranav: report PDF exists, CI green, all 10 client questions answered or marked awaiting reply, docs agree with code.
 - Still open and correctly labelled hardware-gated: TP = 4, TP2 × PP2, NVLink-vs-PCIe measurement, Nsight profiling.
   They stay in the limitations and in `docs/traceability.md` with `needs-gpu` — the honest end state, not a gap in the work.

@@ -51,8 +51,8 @@ Give the group [`docs/nvidia_lab_quickstart.md`](docs/nvidia_lab_quickstart.md):
 | Name | GitHub | Owns |
 |---|---|---|
 | Anushka More |  | GPU runs: reproducibility (variance, decode sweep) + demo — `results/variance/`, `results/decode/`, `docs/demo.md` |
-| Ashwin V S |  | GPU runs: real-weight scaling, optimisation — `results/realmodel/`, `results/optim/` |
-| Gauree Hatkar |  | Analysis: interconnect, planner calibration, hardware limitation — `docs/interconnect-analysis.md`, `bench/plan.py` |
+| Ashwin V S |  | GPU + planner: optimisation arms, planner calibration — `results/optim/`, `bench/plan.py` |
+| Gauree Hatkar |  | GPU run + analysis: real-weight scaling, interconnect, limitation — `results/realmodel/`, `docs/interconnect-analysis.md` |
 | Pranav Samal |  | Delivery: report, CI, client loop — `docs/report.md`, `.github/workflows/`, `docs/open-questions.md` |
 
 Past measurement sessions are credited as joint (see `docs/credits.md`); the open work and its owners are in

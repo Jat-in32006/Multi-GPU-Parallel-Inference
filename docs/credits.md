@@ -39,8 +39,8 @@ solo.** All individual claims start from the new artifacts in §3.
 | Person | Owns (writes only here) | Does not touch |
 |---|---|---|
 | **Anushka More** | `results/variance/**`, `results/decode/**`, `docs/demo.md` | `results/realmodel/**`, `results/optim/**`, `results/full/**` (baseline is closed), `docs/report.md`, `docs/interconnect-analysis.md` |
-| **Ashwin V S** | `results/realmodel/**`, `results/optim/**`, and any code changed for the optimisation arms | `results/full/**` (baseline is closed), `results/variance/**`, `results/decode/**`, `docs/report.md` |
-| **Gauree Hatkar** | `docs/interconnect-analysis.md`, `bench/plan.py`, `tests/test_plan.py` | all `results/**`, `docs/report.md` |
+| **Ashwin V S** | `results/optim/**`, `bench/plan.py`, `tests/test_plan.py`, and the optimisation code behind a flag | `results/full/**` (baseline is closed), `results/variance/**`, `results/decode/**`, `results/realmodel/**`, `docs/report.md` |
+| **Gauree Hatkar** | `docs/interconnect-analysis.md`, `results/realmodel/**` | `results/optim/**`, `results/variance/**`, `results/decode/**`, `docs/report.md` |
 | **Pranav Samal** | `docs/report.md`, `.github/workflows/**`, `docs/open-questions.md`, `docs/decisions.md`, `frontend/api/test/**` | all `results/**`, `docs/interconnect-analysis.md` |
 
 Rules that keep this from becoming a dispute:
