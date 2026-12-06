@@ -30,7 +30,7 @@ python scripts/demo.py        # TP=2 x PP=2 demo on 4 processes
 `launchers/autopilot.sh` on a GPU machine does everything that can be automated (hardware check, what-fits decisions, correctness gate, benchmarks, analysis, live dashboard). Preview it for a machine you do not have: `launchers/autopilot.sh --assume 4x24:mixed --dry-run`. Details and limits: `docs/autopilot.md`.
 
 ## Status documents
-`docs/traceability.md` (every PDF requirement → code → test → status; a test keeps it honest), `docs/client_review.md` (what to confirm with the client), `docs/decisions.md` (open decisions and our provisional assumptions), `docs/week-by-week.md`.
+`docs/traceability.md` (every PDF requirement → code → test → status; a test keeps it honest), `docs/client_review.md` (what to confirm with the client), `docs/decisions.md` (open decisions and our provisional assumptions), `docs/week-by-week.md`, `docs/remaining-work-split.md` (open work per person), `docs/credits.md` (who owns which path, and how authorship is proven).
 Before renting GPUs: `python bench/plan.py --help` (or the dashboard's "Will it fit?" card) shows which model sizes fit which GPUs at which TP × PP.
 
 ## Day one with GPUs
@@ -48,9 +48,15 @@ Give the group [`docs/nvidia_lab_quickstart.md`](docs/nvidia_lab_quickstart.md):
 `server/` FastAPI backend | `frontend/` React dashboard | `launchers/` | `tests/` | `docs/` (architecture, decisions, week-by-week, runbook, report template) | `results/`
 
 ## Team
-| Name | GitHub | Role |
+| Name | GitHub | Owns |
 |---|---|---|
-|  |  |  |
+| Pranav Samal |  | Reproducibility (variance, decode sweep) + demo — `results/variance/`, `results/decode/`, `docs/demo.md` |
+| Ashwin V S |  | New measurements (real-weight scaling, optimisation) — `results/realmodel/`, `results/optim/` |
+| Gauree Hatkar |  | Interconnect analysis, planner calibration, hardware ask — `docs/interconnect-analysis.md`, `bench/plan.py` |
+| Anushka More |  | Delivery (report, CI, client loop) — `docs/report.md`, `.github/workflows/`, `docs/open-questions.md` |
+
+Past measurement sessions are credited as joint (see `docs/credits.md`); the open work and its owners are in
+`docs/remaining-work-split.md`.
 
 ## Rules
 PDF is the primary authority. Verify equivalence before benchmarking. Report real numbers; same model/hardware/workload for every system compared. No weights, tokens or credentials in Git.
