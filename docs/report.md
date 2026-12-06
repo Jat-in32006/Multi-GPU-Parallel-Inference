@@ -24,7 +24,7 @@ the premise case where the model does **not** fit on one GPU.
 | Dtype | fp16 (T4 has no native bf16) |
 | Workload | prefill (one forward, `tokens/s` = prompt tokens/s) and greedy decode (`32 new tokens`), batch 1–64, sequence 128–2048 |
 | Warm-up / seeds | `bench/run_bench.py` warms up then times 5 iterations; seeds fixed in `common/utils.py` |
-| Raw records | 88 in total: 32 in `results/full` (llama-1b, plus the llama-8b single-GPU attempt), 32 in `results/autopilot/scaling` (llama-3b), 24 in `results/autopilot/premise` (llama-8b); plus 1 comm microbenchmark record |
+| Raw records | 92 benchmark records: 32 in `results/full` (llama-1b, plus the llama-8b single-GPU attempt), 32 in `results/autopilot/scaling` (llama-3b), 24 in `results/autopilot/premise` (llama-8b), 4 in `results/libs`; plus 1 comm microbenchmark record |
 
 ## 3. Implementation
 

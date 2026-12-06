@@ -19,3 +19,5 @@ Fastest route to real numbers without the client's machine: `notebooks/gpu_run_2
 Interface to all of the above: the dashboard (`docs/dashboard.md`): Readiness, Runs (programme, GPU tests), Results (scaling, per-stage timeline), Report. Day-one steps: `docs/gpu_day.md`.
 
 Benchmark numbers now exist for 2 x T4 (see docs/report.md and docs/traceability.md). TP=4 and NVLink comparisons remain hardware-gated.
+
+Remaining work, divided across the four team members (what runs on the 2 x T4 we still have, what needs no GPU, and what is hardware-gated): `docs/remaining-work-split.md`.
