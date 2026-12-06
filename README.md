@@ -1,5 +1,7 @@
 # Multi-GPU-Parallel-Inference
 
+**Team: your assignment is in [`docs/tasks/`](docs/tasks/README.md) — open the file with your name, follow it top to bottom, open a PR.**
+
 Tensor and pipeline parallel inference for transformer models across multiple GPUs, built from scratch in PyTorch
 with NCCL, with correctness tests against single-GPU, scaling benchmarks, communication profiling, and comparison
 with DeepSpeed-Inference and vLLM. (AI Inference Optimization Track, Project 4; source of truth: the Getting Started
@@ -56,7 +58,7 @@ Give the group [`docs/nvidia_lab_quickstart.md`](docs/nvidia_lab_quickstart.md):
 | Pranav Samal |  | Delivery: report, CI, client loop — `docs/report.md`, `.github/workflows/`, `docs/open-questions.md` |
 
 Past measurement sessions are credited as joint (see `docs/credits.md`); the open work and its owners are in
-`docs/remaining-work-split.md`.
+`docs/remaining-work-split.md`, and each person's copy-paste task sheet is in `docs/tasks/`.
 
 ## Rules
 PDF is the primary authority. Verify equivalence before benchmarking. Report real numbers; same model/hardware/workload for every system compared. No weights, tokens or credentials in Git.

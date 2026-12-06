@@ -11,6 +11,8 @@ Where the evidence is today: `docs/report.md` (numbers and analysis), `docs/trac
 Who owns what, and why nobody can be accused of redoing someone else's work: `docs/credits.md`. Read that before
 claiming anything.
 
+**Each person's copy-paste instructions (commands, outputs, acceptance): [`docs/tasks/`](tasks/README.md).**
+
 ## 1. What is actually left
 
 ### A. Blocked by hardware — nobody can close these, so nobody is assigned them as delivery
