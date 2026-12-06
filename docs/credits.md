@@ -21,6 +21,9 @@ used to claim the artifact later.
 
 ## 2. Past work: recorded as shared, not up for grabs
 
+GPU access note: the NVIDIA Lab slot was a **one-time grant** and is gone. Kaggle "GPU T4 x2" (each person's own account)
+is the only GPU path left, so every lane below is runnable by its owner without borrowing anything.
+
 | Artifact | Session | Credit |
 |---|---|---|
 | `results/full/`, `results/autopilot/`, `results/libs/` (92 benchmark + 1 comm record) | 2 × Tesla T4, Kaggle "GPU T4 x2"; stdout in `results/full/kaggle_run.log` | **Joint.** Operated by Pranav Samal; Ashwin V S and Gauree Hatkar were present for setup and result checks. Anushka More was not involved. No individual owns these numbers and no one may present them as their own deliverable. |
@@ -35,17 +38,17 @@ solo.** All individual claims start from the new artifacts in §3.
 
 | Person | Owns (writes only here) | Does not touch |
 |---|---|---|
-| **Pranav Samal** | `results/variance/**`, `results/decode/**`, `docs/demo.md` | `results/realmodel/**`, `results/optim/**`, `docs/report.md`, `docs/interconnect-analysis.md` |
-| **Ashwin V S** | `results/realmodel/**`, `results/optim/**`, and any code changed for the optimisation arms | `results/full/**` (baseline is closed), Pranav's variance harness, `docs/report.md` |
+| **Anushka More** | `results/variance/**`, `results/decode/**`, `docs/demo.md` | `results/realmodel/**`, `results/optim/**`, `results/full/**` (baseline is closed), `docs/report.md`, `docs/interconnect-analysis.md` |
+| **Ashwin V S** | `results/realmodel/**`, `results/optim/**`, and any code changed for the optimisation arms | `results/full/**` (baseline is closed), `results/variance/**`, `results/decode/**`, `docs/report.md` |
 | **Gauree Hatkar** | `docs/interconnect-analysis.md`, `bench/plan.py`, `tests/test_plan.py` | all `results/**`, `docs/report.md` |
-| **Anushka More** | `docs/report.md`, `.github/workflows/**`, `docs/open-questions.md`, `docs/decisions.md`, `frontend/api/test/**` | all `results/**`, `docs/interconnect-analysis.md` |
+| **Pranav Samal** | `docs/report.md`, `.github/workflows/**`, `docs/open-questions.md`, `docs/decisions.md`, `frontend/api/test/**` | all `results/**`, `docs/interconnect-analysis.md` |
 
 Rules that keep this from becoming a dispute:
 
 - **No silent takeover.** If someone stalls, the task is reassigned by editing `docs/remaining-work-split.md` with a date.
   Taking over without that edit is a process violation, whatever the intention.
-- **Contributors hand over text, not commits.** Pranav, Ashwin and Gauree write their report sections as a PR comment or a
-  file in their own area; Anushka pastes them verbatim into `docs/report.md` with the author line. She edits style, never
+- **Contributors hand over text, not commits.** Anushka, Ashwin and Gauree write their report sections as a PR comment or a
+  file in their own area; Pranav pastes them verbatim into `docs/report.md` with the author line. He edits style, never
   their numbers.
 - **One PR per item, titled with the item id and owner.** Two people on one PR means two authors — avoid it.
 - **Disagreeing about a row here is allowed** — open a PR that changes the row and say why. This file is judged by the

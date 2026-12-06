@@ -50,10 +50,10 @@ Give the group [`docs/nvidia_lab_quickstart.md`](docs/nvidia_lab_quickstart.md):
 ## Team
 | Name | GitHub | Owns |
 |---|---|---|
-| Pranav Samal |  | Reproducibility (variance, decode sweep) + demo — `results/variance/`, `results/decode/`, `docs/demo.md` |
-| Ashwin V S |  | New measurements (real-weight scaling, optimisation) — `results/realmodel/`, `results/optim/` |
-| Gauree Hatkar |  | Interconnect analysis, planner calibration, hardware ask — `docs/interconnect-analysis.md`, `bench/plan.py` |
-| Anushka More |  | Delivery (report, CI, client loop) — `docs/report.md`, `.github/workflows/`, `docs/open-questions.md` |
+| Anushka More |  | GPU runs: reproducibility (variance, decode sweep) + demo — `results/variance/`, `results/decode/`, `docs/demo.md` |
+| Ashwin V S |  | GPU runs: real-weight scaling, optimisation — `results/realmodel/`, `results/optim/` |
+| Gauree Hatkar |  | Analysis: interconnect, planner calibration, hardware limitation — `docs/interconnect-analysis.md`, `bench/plan.py` |
+| Pranav Samal |  | Delivery: report, CI, client loop — `docs/report.md`, `.github/workflows/`, `docs/open-questions.md` |
 
 Past measurement sessions are credited as joint (see `docs/credits.md`); the open work and its owners are in
 `docs/remaining-work-split.md`.
