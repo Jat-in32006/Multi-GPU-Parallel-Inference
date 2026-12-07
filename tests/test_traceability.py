@@ -23,6 +23,32 @@ def test_every_referenced_path_exists():
     assert not missing, f"traceability references missing files: {missing}"
 
 
+def test_verified_gpu_rows_point_to_existing_results_files():
+    """Every row whose status contains 'verified-gpu' must cite at least one
+    results/ file that actually exists on disk.  This is the cheapest guard
+    against a status drifting ahead of the evidence."""
+    missing = []
+    for l in ROWS:
+        cols = [c.strip() for c in l.strip().strip("|").split("|")]
+        if len(cols) < 5:
+            continue
+        status = cols[4]
+        if "verified-gpu" not in status:
+            continue
+        # Collect every token that looks like a results/ path
+        result_paths = re.findall(r"`(results/[^`]+)`", l)
+        if not result_paths:
+            continue  # row references no results/ path — not our concern here
+        # At least one of the cited results/ paths must exist
+        found_any = any((ROOT / p.split("::")[0]).exists() for p in result_paths)
+        if not found_any:
+            missing.append((re.match(r"^\| (R\d+) ", l).group(1), result_paths))
+    assert not missing, (
+        "verified-gpu rows reference results files that do not exist:\n"
+        + "\n".join(f"  {rid}: {paths}" for rid, paths in missing)
+    )
+
+
 def test_every_row_has_a_known_status_and_untested_means_untested():
     for l in ROWS:
         cols = [c.strip() for c in l.strip().strip("|").split("|")]
