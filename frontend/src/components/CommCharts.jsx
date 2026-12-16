@@ -30,7 +30,7 @@ function Heatmap({ rec }) {
           </React.Fragment>
         ))}
       </div>
-      <p className="muted small">Fast pairs (NVLink) vs slow pairs (PCIe / across sockets) show up as bright vs dim cells.</p>
+      <p className="muted small">This dataset measures T4 PCIe/PHB only; it contains no NVLink measurements. Any NVLink figure in the analysis is a labelled projection, not a measurement.</p>
     </div>
   );
 }

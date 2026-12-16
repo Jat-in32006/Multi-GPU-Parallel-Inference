@@ -26,5 +26,5 @@ The planning estimate for collecting the four-GPU scaling grid is approximately 
 
 ## Evidence and limits
 
-The six skips are reported by the GPU NCCL test suite and summarized in `docs/report.md` and `docs/traceability.md`. The available hardware/topology records are in `results/full/env.json`, `results/realmodel/raw.jsonl`, and `results/realmodel/pcie.txt`. The exact PCIe link generation/width was not captured, so no hardware-ceiling utilization is reported.
+The six skips are reported by the GPU NCCL test suite and summarized in `docs/report.md` and `docs/traceability.md`. The available hardware/topology records are in `results/full/env.json`, `results/realmodel/raw.jsonl`, and `results/realmodel/pcie.txt`. The later query captured a maximum PCIe Gen 3 x16 capability for each T4, but not the loaded link state during benchmarking. No hardware-ceiling utilization is reported.
 
