@@ -1,0 +1,881 @@
+Captured from the downloaded Kaggle notebook outputs; this is not a complete shell transcript.
+Notebook: notebook99dea73ad8.ipynb
+Run date recorded in raw.jsonl: 2026-12-08
+
+===== CELL 2 OUTPUT =====
+Cloning into 'Multi-GPU-Parallel-Inference'...
+remote: Enumerating objects: 424, done.[K
+remote: Counting objects: 100% (424/424), done.[K
+remote: Compressing objects: 100% (345/345), done.[K
+remote: Total 424 (delta 122), reused 369 (delta 67), pack-reused 0 (from 0)[K
+Receiving objects: 100% (424/424), 6.03 MiB | 23.75 MiB/s, done.
+Resolving deltas: 100% (122/122), done.
+
+
+===== CELL 3 OUTPUT =====
+total 16
+drwxr-xr-x  4 root root 4096 Dec  7 05:03 .
+drwxr-xr-x  5 root root 4096 Dec  7 05:01 ..
+drwxr-xr-x 18 root root 4096 Dec  7 05:03 Multi-GPU-Parallel-Inference
+drwxr-xr-x  2 root root 4096 Dec  7 05:01 .virtual_documents
+
+
+===== CELL 4 OUTPUT =====
+/kaggle/working/Multi-GPU-Parallel-Inference
+
+
+===== CELL 5 OUTPUT =====
+bench	docs	   notebooks		 requirements-server.txt  server
+common	frontend   pp			 requirements.txt	  tests
+deploy	launchers  README.md		 results		  tp
+docker	models	   requirements-gpu.txt  scripts
+
+
+===== CELL 6 OUTPUT =====
+python3: can't open file '/kaggle/working/bench/run_all.py': [Errno 2] No such file or directory
+
+
+===== CELL 7 OUTPUT =====
+[Errno 2] No such file or directory: '/kaggle/working/Multi-GPU-Parallel-Inference'
+/kaggle/working
+
+
+===== CELL 8 OUTPUT =====
+total 12
+drwxr-xr-x 3 root root 4096 Dec  7 05:07 .
+drwxr-xr-x 5 root root 4096 Dec  7 05:07 ..
+drwxr-xr-x 2 root root 4096 Dec  7 05:07 .virtual_documents
+
+
+===== CELL 9 OUTPUT =====
+Cloning into 'Multi-GPU-Parallel-Inference'...
+remote: Enumerating objects: 424, done.[K
+remote: Counting objects: 100% (424/424), done.[K
+remote: Compressing objects: 100% (345/345), done.[K
+remote: Total 424 (delta 122), reused 369 (delta 67), pack-reused 0 (from 0)[K
+Receiving objects: 100% (424/424), 6.03 MiB | 31.51 MiB/s, done.
+Resolving deltas: 100% (122/122), done.
+/kaggle/working/Multi-GPU-Parallel-Inference
+
+
+===== CELL 10 OUTPUT =====
+/kaggle/working/Multi-GPU-Parallel-Inference
+analyze_comm.py  comm_microbench.py    make_report.py  run_bench.py
+analyze.py	 compare_deepspeed.py  plan.py	       sweep.py
+autopilot.py	 compare_vllm.py       run_all.py
+
+
+===== CELL 11 OUTPUT =====
++ /usr/bin/python3 scripts/record_env.py
++ nvidia-smi topo -m
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 128 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 --batch 8 --seq 512 --new-tokens 0 --scatter both --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 --batch 8 --seq 512 --new-tokens 32 --scatter both --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 8 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 16 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 8 --seq 128 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 8 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 16 --seq 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 8 --seq 128 512 --new-tokens 0 --label realmodel
++ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 bench/comm_microbench.py --label all2 --out results/realmodel/comm.jsonl
++ /usr/bin/python3 bench/analyze.py results/realmodel/raw.jsonl --out results/realmodel/plots
++ /usr/bin/python3 bench/analyze_comm.py results/realmodel/comm.jsonl --out results/realmodel/plots
++ /usr/bin/python3 bench/make_report.py --raw results/realmodel/raw.jsonl --comm results/realmodel/comm.jsonl --plots results/realmodel/plots --out results/realmodel/report_draft.md
+
+
+===== CELL 12 OUTPUT =====
++ /usr/bin/python3 scripts/record_env.py
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "deepspeed": null,
+    "vllm": null,
+    "transformers": "5.20.2",
+    "numpy": "2.1.3"
+  },
+  "torch_cuda": "13.0",
+  "cuda_available": true,
+  "gpu_count": 2,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "nccl": "2.28.9",
+  "nvidia_smi_driver": "580.178.04\n580.178.04",
+  "topology": "\u001b[4mGPU0\tGPU1\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tPHB\t0-3\t0\t\tN/A\nGPU1\tPHB\t X \t0-3\t0\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks"
+}
++ nvidia-smi topo -m
+	[4mGPU0	GPU1	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	PHB	0-3	0		N/A
+GPU1	PHB	 X 	0-3	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files:   0%|                                   | 0/8 [00:00<?, ?it/s][A[AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Reconstructing (incomplete total...):   0%|        |  0.00B /   608B            [A
+Downloading bytes: █████████████████████████████████████████|   608B            [A
+
+Fetching 8 files:  12%|███▍                       | 1/8 [00:00<00:00,  9.35it/s][A[A
+Reconstructing (incomplete total...):  83%|██████▋ |   608B /   732B            [A
+Reconstructing (incomplete total...):  56%|████▌   |   732B / 1.30kB            [A
+Reconstructing (incomplete total...):   0%|        | 1.30kB / 2.20GB            [A
+Reconstructing (incomplete total...):   0%|        | 1.30kB / 2.20GB            [A
+Reconstructing (incomplete total...):   0%|        | 1.30kB / 2.20GB            [A
+Reconstructing (incomplete total...):   0%|        | 2.59kB / 2.20GB            [A
+Reconstructing (incomplete total...):   0%|        | 3.14kB / 2.20GB            [A
+Downloading bytes:                                          | 1.85MB            [A
+
+Downloading bytes: ███▍                                     |  183MB,  207MB/s  [A[A
+Downloading bytes: █████▎                                   |  285MB,  292MB/s  [A
+Downloading bytes: ██████▌                                  |  351MB,  306MB/s  [A
+Downloading bytes: ████████▋                                |  466MB,  317MB/s  [A
+Reconstructing (incomplete total...):  21%|█▋      |  472MB / 2.20GB,  246MB/s  [A
+Downloading bytes: ████████████▏                            |  655MB,  366MB/s  [A
+Reconstructing (incomplete total...):  28%|██▏     |  617MB / 2.20GB,  336MB/s  [A
+Downloading bytes: █████████████▊                           |  740MB,  377MB/s  [A
+Downloading bytes: ███████████████▋                         |  845MB,  365MB/s  [A
+Downloading bytes: ████████████████▌                        |  891MB,  374MB/s  [A
+Downloading bytes: █████████████████████████▏               | 1.35GB,  463MB/s  [A
+Downloading bytes: ███████████████████████████▎             | 1.47GB,  497MB/s  [A
+Reconstructing (incomplete total...):  56%|████▌   | 1.24GB / 2.20GB,  220MB/s  [A
+Downloading bytes: ██████████████████████████████▍          | 1.63GB,  519MB/s  [A
+Downloading bytes: ███████████████████████████████▍         | 1.69GB,  536MB/s  [A
+Downloading bytes: █████████████████████████████████▋       | 1.81GB,  538MB/s  [A
+Downloading bytes: ██████████████████████████████████▊      | 1.87GB,  557MB/s  [A
+Reconstructing (incomplete total...):  80%|██████▍ | 1.77GB / 2.20GB,  532MB/s  [A
+Reconstructing (incomplete total...):  93%|███████▍| 2.06GB / 2.20GB,  594MB/s  [A
+Fetching 8 files: 100%|███████████████████████████| 8/8 [00:14<00:00,  1.86s/it][A
+Download complete: █████████████████████████████████████████| 1.90GB,  569MB/s  
+Download complete: █████████████████████████████████████████| 1.90GB,  569MB/s  [A
+Reconstruction complete: 100%|█████████████████████| 2.20GB / 2.20GB, 1.13GB/s  
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1192.16it/s][A[A
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            [A[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Loading weights: 100%|███████████████████████| 201/201 [00:01<00:00, 194.60it/s]
+{"latency_s_mean": 0.739553750000016, "ttft_s": null, "tpot_s": null, "tokens_per_s": 5538.475060129046, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1449.75it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1349.95it/s][A[A
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            [A[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Loading weights: 100%|███████████████████████| 201/201 [00:00<00:00, 210.60it/s]
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=1) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=1) and `max_length`(=2048) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+{"latency_s_mean": 1.930715560400006, "ttft_s": 0.7562959490000196, "tpot_s": 0.03788450359354795, "tokens_per_s": 132.59332718433257, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1251.75it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1340.73it/s][A[A
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            [A[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Loading weights: 100%|███████████████████████| 201/201 [00:00<00:00, 224.55it/s]
+{"latency_s_mean": 0.10097475160000613, "ttft_s": null, "tpot_s": null, "tokens_per_s": 5070.574493990327, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1226.85it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1282.32it/s][A[A
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            [A[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Loading weights: 100%|███████████████████████| 201/201 [00:00<00:00, 207.07it/s]
+{"latency_s_mean": 1.5034797600000047, "ttft_s": null, "tpot_s": null, "tokens_per_s": 5448.693236814824, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
++ /usr/bin/python3 bench/run_bench.py --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --impl hf --batch 8 --seq 128 --new-tokens 0 --dtype fp16 --label realmodel --out results/realmodel/raw.jsonl
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1238.67it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1289.07it/s][A[A
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            [A[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Loading weights: 100%|███████████████████████| 201/201 [00:01<00:00, 198.85it/s]
+{"latency_s_mean": 0.1436269646000028, "ttft_s": null, "tpot_s": null, "tokens_per_s": 7129.580457623763, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 --batch 8 --seq 512 --new-tokens 0 --scatter both --label realmodel
+5 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 1 --micro-batches 1 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1485.17it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+{"latency_s_mean": 0.44344973820002453, "ttft_s": null, "tpot_s": null, "tokens_per_s": 9236.672495570263, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:14:18.935267772 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 1 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1285.71it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1001.48it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:14:32.590835223 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:14:32.888385221 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.42331580300001403, "ttft_s": null, "tpot_s": null, "tokens_per_s": 9675.991236263542, "comm_fraction_mean": 0.2546726688046461, "bubble_measured_idle_frac": 0.259191119654913}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1085.31it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1202.88it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank0]:[W1207 05:14:50.944108999 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1207 05:14:50.013381680 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.3239533118000281, "ttft_s": null, "tpot_s": null, "tokens_per_s": 12643.797272022963, "comm_fraction_mean": 0.18317272853270564, "bubble_measured_idle_frac": 0.1876427852173262}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1182.87it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1058.63it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:15:07.862050209 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:15:07.132076144 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.29029882199997703, "ttft_s": null, "tpot_s": null, "tokens_per_s": 14109.59910819178, "comm_fraction_mean": 0.1315965021750489, "bubble_measured_idle_frac": 0.12663858195295924}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 1 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1207.21it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1178.80it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:15:25.065473532 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.38387076160001926, "ttft_s": null, "tpot_s": null, "tokens_per_s": 10670.257830857921, "comm_fraction_mean": 0.471424736005954, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 2 --pp 1 2 --micro 1 2 4 --batch 8 --seq 512 --new-tokens 32 --scatter both --label realmodel
+5 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=1 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 1 --micro-batches 1 --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1213.72it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+{"latency_s_mean": 1.3818834284000332, "ttft_s": 0.4839123610000229, "tpot_s": 0.028966808625806785, "tokens_per_s": 185.2544105665996, "comm_fraction_mean": 0.0, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:15:53.663000069 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 1 --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1061.88it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1149.71it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:16:06.529565039 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:16:06.157583854 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 1.174111022399984, "ttft_s": 0.4494846075000396, "tpot_s": 0.02337504564193369, "tokens_per_s": 218.0373023640592, "comm_fraction_mean": 0.5008117584201994, "bubble_measured_idle_frac": 0.2542900531039235}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 2 --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1256.44it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1065.73it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:16:35.716922394 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:16:35.923374028 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 1.3183559655999944, "ttft_s": 0.35002662499999815, "tpot_s": 0.03123643034193536, "tokens_per_s": 194.18124291150178, "comm_fraction_mean": 0.34462522430912385, "bubble_measured_idle_frac": 0.16817413016863508}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1283.84it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1362.62it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:17:06.571443986 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:17:06.919466052 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 2.217220250200012, "ttft_s": 0.31937751199996, "tpot_s": 0.06122073349032426, "tokens_per_s": 115.45988720647244, "comm_fraction_mean": 0.21326218797846866, "bubble_measured_idle_frac": 0.10686944767457819}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 1 --batch 8 --seq 512 --new-tokens 32 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1061.04it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1155.58it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:17:51.837444936 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 1.554560886399986, "ttft_s": 0.3957392190000064, "tpot_s": 0.037381344109676765, "tokens_per_s": 164.6767278397429, "comm_fraction_mean": 0.22533914460359833, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1365.00it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1308.22it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:18:17.454625481 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:18:17.784696010 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.05754057179997289, "ttft_s": null, "tpot_s": null, "tokens_per_s": 8898.069379286933, "comm_fraction_mean": 0.24475438848835016, "bubble_measured_idle_frac": 0.25210552824849375}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 8 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1115.25it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1051.24it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:18:31.239574500 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:18:32.453141489 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.32855200579999744, "ttft_s": null, "tpot_s": null, "tokens_per_s": 12466.823905173163, "comm_fraction_mean": 0.12028818614014773, "bubble_measured_idle_frac": 0.12660542417874518}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 16 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1309.75it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1107.22it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:18:49.875459862 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:18:49.143955808 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.6538915715999565, "ttft_s": null, "tpot_s": null, "tokens_per_s": 12528.070946006586, "comm_fraction_mean": 0.09545996406852451, "bubble_measured_idle_frac": 0.12666397522857126}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 1 --pp 2 --micro 4 --batch 8 --seq 128 512 --new-tokens 0 --label realmodel
+2 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 8 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1290.36it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1161.98it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:19:10.118287276 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:19:10.331757661 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.09071470700000646, "ttft_s": null, "tpot_s": null, "tokens_per_s": 11288.1365532044, "comm_fraction_mean": 0.08943807520239315, "bubble_measured_idle_frac": 0.09678149005821882}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 1 --pp 2 --micro-batches 4 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1080.31it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1202.06it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+[rank1]:[W1207 05:19:25.626346338 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:19:25.931996679 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"latency_s_mean": 0.33167171279999363, "ttft_s": null, "tpot_s": null, "tokens_per_s": 12349.560851666572, "comm_fraction_mean": 0.11775171732716129, "bubble_measured_idle_frac": 0.12381050145837078}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 1 --batch 1 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 1 --batch 1 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1271.19it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1112.29it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:19:43.305298715 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.06197177300000476, "ttft_s": null, "tpot_s": null, "tokens_per_s": 8261.825912257838, "comm_fraction_mean": 0.3758579272354323, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 8 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 4 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1143.10it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1255.50it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:19:59.758759542 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.4170846619999793, "ttft_s": null, "tpot_s": null, "tokens_per_s": 9820.548136100491, "comm_fraction_mean": 0.43996353686342105, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 16 --seq 512 --new-tokens 0 --label realmodel
+1 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 4 --batch 16 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1166.38it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|██████████████████████████| 8/8 [00:00<00:00, 972.96it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:20:18.910728489 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.8046094001999791, "ttft_s": null, "tpot_s": null, "tokens_per_s": 10181.337675105393, "comm_fraction_mean": 0.43909812752369914, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/sweep.py --gpus 2 --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0 --dtype fp16 --out results/realmodel/raw.jsonl --tp 2 --pp 1 --micro 4 --batch 8 --seq 128 512 --new-tokens 0 --label realmodel
+2 runs
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 4 --batch 8 --seq 128 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1218.92it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1110.71it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:20:38.693072512 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.13941446900000756, "ttft_s": null, "tpot_s": null, "tokens_per_s": 7345.005201719374, "comm_fraction_mean": 0.31615523476001595, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+/usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 /kaggle/working/Multi-GPU-Parallel-Inference/bench/run_bench.py --preset llama-tiny --tp 2 --pp 1 --micro-batches 4 --batch 8 --seq 512 --new-tokens 0 --dtype fp16 --iters 5 --label realmodel --out results/realmodel/raw.jsonl --arch llama --model-path TinyLlama/TinyLlama-1.1B-Chat-v1.0
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1302.43it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+Downloading bytes:                                          |  0.00B            
+Reconstructing (incomplete total...): |            |  0.00B /  0.00B            [A
+
+Fetching 8 files: 100%|█████████████████████████| 8/8 [00:00<00:00, 1102.42it/s][A[A
+Download complete:                                          |  0.00B            
+Download complete:                                          |  0.00B            [A
+Reconstruction complete: |                         |  0.00B /  0.00B            
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 05:20:54.903156196 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+{"latency_s_mean": 0.418905398999982, "ttft_s": null, "tpot_s": null, "tokens_per_s": 9777.863951570067, "comm_fraction_mean": 0.43343222966562733, "bubble_measured_idle_frac": null}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node=2 bench/comm_microbench.py --label all2 --out results/realmodel/comm.jsonl
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank1]:[W1207 05:21:06.210400289 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:21:06.210413033 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1207 05:21:06.425052901 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank0]:[W1207 05:21:06.425068346 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+{"allreduce_busbw_GBps": [0.049, 0.304, 1.091, 1.913, 3.285, 3.859, 4.01, 4.037, 4.057], "p2p_GBps": {"1->0": 10.13, "0->1": 9.67}}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
++ /usr/bin/python3 bench/analyze.py results/realmodel/raw.jsonl --out results/realmodel/plots
+| workload | system | GPUs | tokens/s | scaling eff. | latency mean (s) | comm frac | bubble measured / theory | max weights/GPU (GB) | peak mem/GPU (GB) |
+|---|---|---|---|---|---|---|---|---|---|
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b1 s512 prefill fp16 | single-GPU HF | 1 | 5070.6 | 1.00 | 0.1010 | 0.00 | n/a | 2.20 | 2.31 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b1 s512 prefill fp16 | TP1xPP2 m=1 | 2 | 8898.1 | 0.88 | 0.0575 | 0.24 | 0.25 / 0.50 | 1.10 | 1.15 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b1 s512 prefill fp16 | TP2xPP1 | 2 | 8261.8 | 0.81 | 0.0620 | 0.38 | n/a | 1.17 | 1.27 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s128 prefill fp16 | single-GPU HF | 1 | 7129.6 | 1.00 | 0.1436 | 0.00 | n/a | 2.20 | 2.30 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s128 prefill fp16 | TP1xPP2 m=4 | 2 | 11288.1 | 0.79 | 0.0907 | 0.09 | 0.10 / 0.20 | 1.10 | 1.13 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s128 prefill fp16 | TP2xPP1 | 2 | 7345.0 | 0.52 | 0.1394 | 0.32 | n/a | 1.17 | 1.26 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 prefill fp16 | TP1xPP1 | 1 | 9236.7 | 1.67 | 0.4434 | 0.00 | n/a | 2.20 | 2.48 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 prefill fp16 | single-GPU HF | 1 | 5538.5 | 1.00 | 0.7396 | 0.00 | n/a | 2.20 | 3.03 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 prefill fp16 | TP1xPP2 m=4 | 2 | 14109.6 | 1.27 | 0.2903 | 0.13 | 0.13 / 0.20 | 1.10 | 1.19 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 prefill fp16 | TP2xPP1 | 2 | 10670.3 | 0.96 | 0.3839 | 0.47 | n/a | 1.17 | 1.41 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 32 new tokens fp16 | TP1xPP1 | 1 | 185.3 | 1.40 | 1.3819 | 0.00 | n/a | 2.20 | 2.58 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 32 new tokens fp16 | single-GPU HF | 1 | 132.6 | 1.00 | 1.9307 | 0.00 | n/a | 2.20 | 3.12 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 32 new tokens fp16 | TP1xPP2 m=1 | 2 | 218.0 | 0.82 | 1.1741 | 0.50 | 0.25 / 0.50 | 1.10 | 1.45 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b8 s512 32 new tokens fp16 | TP2xPP1 | 2 | 164.7 | 0.62 | 1.5546 | 0.23 | n/a | 1.17 | 1.46 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b16 s512 prefill fp16 | single-GPU HF | 1 | 5448.7 | 1.00 | 1.5035 | 0.00 | n/a | 2.20 | 3.85 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b16 s512 prefill fp16 | TP1xPP2 m=4 | 2 | 12528.1 | 1.15 | 0.6539 | 0.10 | 0.13 / 0.20 | 1.10 | 1.27 |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 b16 s512 prefill fp16 | TP2xPP1 | 2 | 10181.3 | 0.93 | 0.8046 | 0.44 | n/a | 1.17 | 1.33 |
+plots written to results/realmodel/plots
++ /usr/bin/python3 bench/analyze_comm.py results/realmodel/comm.jsonl --out results/realmodel/plots
+plots written to results/realmodel/plots
++ /usr/bin/python3 bench/make_report.py --raw results/realmodel/raw.jsonl --comm results/realmodel/comm.jsonl --plots results/realmodel/plots --out results/realmodel/report_draft.md
+wrote results/realmodel/report_draft.md
+
+
+===== CELL 13 OUTPUT =====
+results/realmodel:
+comm.jsonl  plots  raw.jsonl  report_draft.md
+
+results/realmodel/plots:
+allreduce.png
+bubble.png
+comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_1_512_0_fp16_realmodel.png
+comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_16_512_0_fp16_realmodel.png
+comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_128_0_fp16_realmodel.png
+comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_0_fp16_realmodel.png
+comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_32_fp16_realmodel.png
+p2p_matrix_all2.png
+scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_1_512_0_fp16_realmodel.png
+scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_16_512_0_fp16_realmodel.png
+scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_128_0_fp16_realmodel.png
+scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_0_fp16_realmodel.png
+scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_32_fp16_realmodel.png
+summary.md
+
+
+===== CELL 14 OUTPUT =====
+results/realmodel/raw.jsonl
+results/realmodel/report_draft.md
+results/realmodel/plots/comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_16_512_0_fp16_realmodel.png
+results/realmodel/plots/scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_32_fp16_realmodel.png
+results/realmodel/plots/allreduce.png
+results/realmodel/plots/scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_16_512_0_fp16_realmodel.png
+results/realmodel/plots/comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_1_512_0_fp16_realmodel.png
+results/realmodel/plots/comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_128_0_fp16_realmodel.png
+results/realmodel/plots/scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_0_fp16_realmodel.png
+results/realmodel/plots/p2p_matrix_all2.png
+results/realmodel/plots/summary.md
+results/realmodel/plots/comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_0_fp16_realmodel.png
+results/realmodel/plots/scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_1_512_0_fp16_realmodel.png
+results/realmodel/plots/scaling_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_128_0_fp16_realmodel.png
+results/realmodel/plots/bubble.png
+results/realmodel/plots/comm_mem_TinyLlama-TinyLlama-1.1B-Chat-v1.0_8_512_32_fp16_realmodel.png
+results/realmodel/comm.jsonl
+
+
+===== CELL 15 OUTPUT =====
+total 88
+-rw-r--r-- 1 root root  2395 Dec  7 05:21 comm.jsonl
+drwxr-xr-x 2 root root  4096 Dec  7 05:21 plots
+-rw-r--r-- 1 root root 66851 Dec  7 05:20 raw.jsonl
+-rw-r--r-- 1 root root  6127 Dec  7 05:21 report_draft.md
+
+
+===== CELL 16 OUTPUT =====
+Found source: False
+
+
+===== CELL 17 OUTPUT =====
+'raw.jsonl'
+'report_draft.md'
+'plots'
+'comm.jsonl'
+
+
+===== CELL 18 OUTPUT =====
+Matches: ["'raw.jsonl'"]
+Renamed to raw.jsonl
+
+
+===== CELL 19 OUTPUT =====
+["'raw.jsonl'", "'report_draft.md'", "'plots'", "'comm.jsonl'"]
+
+
+===== CELL 20 OUTPUT =====
+Filename: 'raw.jsonl'
+Bytes: 66851
+Lines: 25
+

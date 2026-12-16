@@ -1,0 +1,11 @@
+GPU PCIe link query from the Kaggle session (2026-12-16):
+
+name, pcie.link.gen.current, pcie.link.width.current
+Tesla T4, 1, 16
+Tesla T4, 1, 16
+
+name, pcie.link.gen.max, pcie.link.width.max
+Tesla T4, 3, 16
+Tesla T4, 3, 16
+
+The current Gen 1 reading was captured while the GPUs were idle and is not used as the benchmark link ceiling. The maximum capability reported by nvidia-smi is PCIe Gen 3 x16.
